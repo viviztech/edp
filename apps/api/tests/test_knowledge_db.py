@@ -518,3 +518,65 @@ def test_funding_strict_progression_conflicts_and_immutable_evidence(request, de
         assert all(
             entry.changed_fields == "status,version" and entry.reason is None for entry in audits
         )
+
+
+def test_public_scheme_finder_scopes_rules_and_preserves_revisions(request):
+    client, _, org, other, _, _, staff, _, _ = context(request)
+    base = f"/api/v1/knowledge/organizations/{org}"
+    public = f"/api/v1/public/organizations/{org}/knowledge"
+    rules = {
+        "government_level": "state",
+        "states": ["Tamil Nadu"],
+        "min_age": 18,
+        "max_age": 55,
+        "max_annual_family_income": 300000,
+        "criteria_complete": False,
+    }
+    scheme = publish(client, base, staff, resource(scheme_rules=rules))
+    publish(client, base, staff, resource(slug="unstructured"))
+    publish(
+        client, base, staff, resource(slug="private", visibility="participants", scheme_rules=rules)
+    )
+    draft = client.post(
+        base + "/items", headers=staff, json=resource(slug="draft", scheme_rules=rules)
+    )
+    assert draft.status_code == 201
+    response = client.post(
+        public + "/find-schemes",
+        json={"state": "Tamil Nadu", "age": 18, "annual_family_income": 300000},
+    )
+    assert response.status_code == 200, response.text
+    assert [item["item"]["id"] for item in response.json()["items"]] == [scheme["id"]]
+    assert response.json()["items"][0]["status"] == "more_information_needed"
+    assert (
+        client.post(public + "/find-schemes", json={"age": 56}).json()["items"][0]["status"]
+        == "not_matched"
+    )
+    assert (
+        client.post(f"/api/v1/public/organizations/{other}/knowledge/find-schemes", json={}).json()[
+            "items"
+        ]
+        == []
+    )
+    assert client.post(public + "/find-schemes", json={"age": -1}).status_code == 422
+    assert (
+        client.post(
+            base + "/items",
+            headers=staff,
+            json=resource(slug="invalid", kind="funding", scheme_rules=rules),
+        ).status_code
+        == 422
+    )
+    drafted = client.post(
+        base + f"/items/{scheme['id']}/draft",
+        headers=staff,
+        json={"expected_version": 2, "reason": "Review"},
+    )
+    assert drafted.status_code == 200
+    edit_fields = resource(title="Updated scheme", expected_version=3, reason="Update")
+    edited = client.patch(base + f"/items/{scheme['id']}", headers=staff, json=edit_fields)
+    assert edited.status_code == 200, edited.text
+    assert edited.json()["scheme_rules"]["states"] == ["Tamil Nadu"]
+    history = client.get(base + f"/items/{scheme['id']}/history", headers=staff)
+    assert history.status_code == 200
+    assert history.json()["items"][-1]["snapshot"]["scheme_rules"]["states"] == ["Tamil Nadu"]

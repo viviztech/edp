@@ -18,6 +18,6 @@ export default async function HelpdeskStaffPage({ params, searchParams }: {
   const profile = await response.json() as components["schemas"]["Profile"]; const requested = (await searchParams).organization;
   const grant = profile.grants.filter((entry) => entry.permissions.includes("ticket.view")).find((entry) => !requested || entry.organization_id === requested);
   if (!grant) return <main id="main" tabIndex={-1}><h1>{t.title}</h1><p>{t.access}</p></main>;
-  return <main id="main" tabIndex={-1} className="program-main helpdesk-main"><StaffModuleNav locale={locale} organization={grant.organization_id} permissions={grant.permissions} active="helpdesk" />
+  return <main id="main" tabIndex={-1} className="program-main helpdesk-main"><StaffModuleNav locale={locale} organization={grant.organization_id} organizationName={grant.organization_name} permissions={grant.permissions} active="helpdesk" />
     <HelpdeskStaff key={`${grant.organization_id}-${locale}`} org={grant.organization_id} locale={locale} userId={profile.id} permissions={grant.permissions} /></main>;
 }

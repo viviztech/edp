@@ -12,6 +12,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
+    scheme_ai_enabled: bool = False
+    scheme_ai_openai_api_key: SecretStr | None = None
+    scheme_ai_openai_model: str | None = Field(
+        default=None, max_length=100, pattern=r"^[A-Za-z0-9._-]+$"
+    )
     app_env: Literal["local", "test", "staging", "production"] = "local"
     mobile_updates_enabled: bool = False
     mobile_minimum_version: str = Field(
@@ -100,6 +105,8 @@ class Settings(BaseSettings):
     cors_origins: list[str] = Field(default_factory=list)
 
     @field_validator(
+        "scheme_ai_openai_api_key",
+        "scheme_ai_openai_model",
         "bff_key",
         "auth_delivery_key",
         "auth_canonical_origin",

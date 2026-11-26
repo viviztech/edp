@@ -1,0 +1,98 @@
+/* A clear, consistent service shell shared by the public pages. */
+.site-header {
+  display: block;
+  padding: 0;
+  background: #fff;
+  border-bottom: 0;
+}
+.site-header-inner {
+  max-width: 82rem;
+  padding: .85rem 0;
+  width: calc(100% - 12vw);
+}
+.site-header .identity {
+  max-width: 38rem;
+  gap: 1rem;
+  letter-spacing: 0;
+}
+.site-header .identity-logo { width: 4.5rem; height: 4.5rem; }
+.identity-copy { display: grid; gap: .12rem; }
+.identity-copy strong { color: #173758; font-size: 1rem; line-height: 1.3; }
+.identity-copy span { color: #53677b; font-size: .8rem; font-weight: 500; line-height: 1.35; }
+.site-navigation-bar { background: #12385c; border-bottom: 3px solid #d7a746; }
+.site-navigation-inner { width: calc(100% - 12vw); max-width: 82rem; margin: auto; }
+.site-header .site-nav { justify-content: flex-start; gap: 0; }
+.site-header .site-nav a,
+.site-header .site-nav .site-nav-trigger {
+  min-height: 3.1rem;
+  padding: .7rem 1rem;
+  border-radius: 0;
+  color: #fff;
+  font-size: .85rem;
+}
+.site-header .site-nav a:hover,
+.site-header .site-nav .site-nav-trigger:hover,
+.site-header .site-nav .site-nav-trigger[aria-expanded="true"] { background: #214f77; color: #fff; }
+.site-header .site-nav .site-account { margin-left: auto; background: #fff; color: #12385c; min-height: 2.35rem; padding: .5rem .9rem; }
+.site-header .site-nav .site-account:hover { background: #eaf1fa; color: #12385c; }
+.site-header .site-nav .site-language { margin-left: .5rem; border-color: #8ca8c1; min-height: 2.35rem; padding: .5rem .9rem; }
+.site-header .site-nav .site-nav-panel a { color: #173758; }
+.site-header .site-nav .site-nav-panel a:hover { color: #12385c; }
+.site-nav-trigger:focus-visible, .site-header .site-nav a:focus-visible { outline-color: #d7a746; outline-offset: -3px; }
+.site-footer { padding: 2.5rem 6vw; background: #102f4e; border-top: 3px solid #d7a746; }
+.site-footer .site-footer-inner { max-width: 82rem; align-items: center; gap: 2rem; }
+.site-footer-brand { align-items: center; }
+.site-footer-brand > div { display: grid; gap: .15rem; }
+.site-footer-brand strong { font-size: .95rem; }
+.site-footer-brand span { font-size: .82rem; }
+.site-footer-links { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+.site-footer-links a { color: #fff; font-size: .85rem; text-decoration: none; }
+.site-footer-links a:hover { text-decoration: underline; }
+.site-footer-links a:focus-visible { outline-color: #d7a746; }
+.skip:focus { z-index: 30; }
+@media (max-width: 900px) {
+  .site-header-inner { flex-direction: row; align-items: center; }
+  .site-header .site-nav { justify-content: flex-start; }
+}
+@media (max-width: 700px) {
+  .site-header-inner { padding: .75rem 0; }
+  .site-header .identity-logo { width: 3.75rem; height: 3.75rem; }
+  .identity-copy strong { font-size: .9rem; }
+  .identity-copy span { font-size: .75rem; }
+  .site-header .site-nav { flex-wrap: wrap; overflow: visible; padding: .25rem 0; }
+  .site-nav-group { position: static; width: auto; }
+  .site-header .site-nav a, .site-header .site-nav .site-nav-trigger { width: auto; min-height: 2.6rem; padding: .55rem .65rem; }
+  .site-header .site-nav .site-account { margin-left: 0; }
+  .site-header .site-nav .site-language { margin-left: .25rem; }
+  .site-nav-panel { position: absolute; top: 100%; left: 0; right: 0; width: 100%; margin: 0; box-shadow: 0 12px 24px #0121541c; }
+  .site-footer .site-footer-inner { align-items: flex-start; }
+}
+
+/* The compact menu is modal and keeps long navigation usable on small screens. */
+.site-mobile-navigation { display: none; }
+.site-drawer-backdrop { position: fixed; inset: 0; background: rgb(4 20 36 / 60%); z-index: 50; }
+.site-drawer { position: fixed; z-index: 51; top: 0; right: 0; width: min(22rem, 88vw); height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #fff; color: #173758; box-shadow: -12px 0 30px rgb(4 20 36 / 20%); }
+.site-drawer-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.1rem; background: #12385c; color: #fff; border-bottom: 3px solid #d7a746; }
+.site-drawer-heading h2 { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+.site-drawer-close { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid #8ca8c1; border-radius: .25rem; background: transparent; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.site-drawer-nav { overflow-y: auto; overscroll-behavior: contain; padding: .5rem 1rem 1.5rem; }
+.site-drawer-nav > a, .site-drawer-group > summary { display: flex; align-items: center; min-height: 3.25rem; padding: .8rem .5rem; border-bottom: 1px solid #dbe4ec; color: #173758; font-size: .95rem; font-weight: 650; line-height: 1.4; text-decoration: none; white-space: normal; }
+.site-drawer-group > summary { justify-content: space-between; gap: 1rem; cursor: pointer; list-style: none; }
+.site-drawer-group > summary::-webkit-details-marker { display: none; }
+.site-drawer-group > summary::after { content: "+"; flex: none; font-size: 1.25rem; }
+.site-drawer-group[open] > summary::after { content: "−"; }
+.site-drawer-submenu { display: grid; padding: .35rem 0 .5rem .75rem; border-bottom: 1px solid #dbe4ec; }
+.site-drawer-submenu a { display: block; padding: .7rem .5rem; color: #294e6e; font-size: .9rem; line-height: 1.4; text-decoration: none; }
+.site-drawer-actions { display: flex; flex-wrap: wrap; gap: .65rem; padding: 1.25rem .5rem 0; }
+.site-drawer-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .6rem .9rem; border: 1px solid #12385c; border-radius: .25rem; color: #12385c; font-size: .9rem; font-weight: 650; text-decoration: none; }
+.site-drawer-actions a:first-child { background: #12385c; color: #fff; }
+.site-drawer-nav a:hover, .site-drawer-group summary:hover { background: #edf3f8; }
+.site-drawer-actions a:first-child:hover { background: #214f77; }
+.site-menu-button:focus-visible, .site-drawer :focus-visible { outline: 3px solid #d7a746; outline-offset: -3px; }
+@media (max-width: 1000px) {
+  .site-header .site-desktop-nav { display: none; }
+  .site-mobile-navigation { display: flex; justify-content: flex-end; }
+  .site-menu-button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3rem; padding: .55rem .8rem; border: 0; background: transparent; color: #fff; font: 650 .95rem/1.4 Arial, sans-serif; cursor: pointer; }
+  .site-menu-button:hover { background: #214f77; }
+  .site-menu-icon { font-size: 1.2rem; line-height: 1; }
+}

@@ -1,0 +1,42 @@
+.admin-dashboard-content { min-width: 0; display: flex; flex-direction: column; gap: 1.5rem; }
+.dashboard-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.dashboard-heading h1 { max-width: none; margin: .2rem 0; font: 650 clamp(1.5rem, 2vw, 2rem)/1.2 Arial, sans-serif; letter-spacing: -.025em; }
+.dashboard-heading p, .dashboard-section-heading p { margin: .35rem 0 0; color: var(--muted-foreground); font-size: .875rem; }
+.dashboard-heading .dashboard-kicker { margin: 0; color: var(--primary); font-weight: 700; }
+.dashboard-heading a, .dashboard-organizations a { text-decoration: none; }
+.dashboard-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.dashboard-summary [data-slot="card-title"] { margin-top: .3rem; font-size: 1.15rem; overflow-wrap: anywhere; }
+main.admin-dashboard [data-slot="card-title"] { font-family: Arial, sans-serif; }
+.dashboard-summary [data-slot="card-content"] p { margin: 0; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.dashboard-organizations { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .875rem; }
+.dashboard-organizations strong { margin-right: .25rem; }
+.dashboard-section { min-width: 0; }
+.dashboard-section-heading { margin-bottom: .85rem; }
+.dashboard-section-heading h2 { margin: 0; font: 650 1.1rem/1.3 Arial, sans-serif; }
+.dashboard-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.dashboard-shortcut { min-width: 0; color: inherit; text-decoration: none; }
+.dashboard-shortcut [data-slot="card"] { height: 100%; transition: box-shadow .15s ease, transform .15s ease; }
+.dashboard-shortcut:hover [data-slot="card"] { box-shadow: 0 4px 16px #01215412; transform: translateY(-2px); }
+.dashboard-shortcut [data-slot="card-header"] { position: relative; gap: .5rem; }
+.dashboard-shortcut [data-slot="card-title"] { margin-top: .25rem; font-weight: 650; }
+.dashboard-shortcut [data-slot="card-description"] { line-height: 1.5; }
+.dashboard-shortcut-icon { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .6rem; background: var(--secondary); color: var(--primary); }
+.dashboard-shortcut-icon svg, .dashboard-shortcut-arrow { width: 1.15rem; height: 1.15rem; }
+.dashboard-shortcut-arrow { position: absolute; right: 1rem; top: 0; color: var(--muted-foreground); }
+.dashboard-activity time { color: var(--muted-foreground); font-size: .8rem; }
+.dashboard-activity-actions { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: 1rem; }
+@media (max-width: 1000px) { .dashboard-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .dashboard-summary, .dashboard-shortcuts { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .dashboard-shortcut [data-slot="card"] { transition: none; } }
+.dashboard-metrics-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .75rem; }
+.dashboard-metrics-heading a { text-decoration: none; }
+.dashboard-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.dashboard-metrics [data-slot="card-title"] { font-size: 1.65rem; font-weight: 700; }
+.dashboard-metrics [data-slot="card-content"] p, .dashboard-metrics-caveat { margin: 0; color: var(--muted-foreground); font-size: .75rem; line-height: 1.5; }
+.dashboard-metrics-caveat { margin-top: .75rem; }
+@media (max-width: 1100px) { .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .dashboard-metrics { grid-template-columns: 1fr; } }
+/* Override the public page header styles inside the staff workspace. */
+main.admin-dashboard .dashboard-heading { width: auto; max-width: none; margin: 0; padding: 0; border: 0; background: transparent; }
+main.admin-dashboard .dashboard-heading h1,
+html[lang="ta"] main.admin-dashboard .dashboard-heading h1 { max-width: none; margin: .2rem 0; font: 650 clamp(1.5rem, 2vw, 2rem)/1.25 Arial, sans-serif; letter-spacing: -.025em; }

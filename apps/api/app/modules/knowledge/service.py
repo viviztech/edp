@@ -38,6 +38,11 @@ from app.modules.knowledge.schemas import (
     KnowledgeSavedView,
     KnowledgeState,
     KnowledgeView,
+    SchemeFinderInput,
+    SchemeFinderResult,
+    SchemeMatch,
+    SchemeMatchReason,
+    SchemeRules,
 )
 from app.modules.programs.models import Enrollment, Participant
 
@@ -251,7 +256,16 @@ def listing(
 def write_fields(db: Session, row: KnowledgeItem, data: KnowledgeDraft) -> None:
     for name in KnowledgeDraft.model_fields:
         if name != "tags":
-            setattr(row, name, getattr(data, name))
+            if name == "scheme_rules":
+                if name not in data.model_fields_set and row.scheme_rules is not None:
+                    continue
+                setattr(
+                    row,
+                    name,
+                    data.scheme_rules.model_dump(mode="json") if data.scheme_rules else None,
+                )
+            else:
+                setattr(row, name, getattr(data, name))
     db.execute(delete(KnowledgeTag).where(KnowledgeTag.item_id == row.id))
     db.add_all(
         [
@@ -309,7 +323,11 @@ def create(
     db: Session, org: UUID, actor: User, data: KnowledgeCreate, request_id: str
 ) -> KnowledgeView:
     require_permission(db, actor, org, "knowledge.manage")
-    row = KnowledgeItem(organization_id=org, **data.model_dump(exclude={"tags"}))
+    row = KnowledgeItem(
+        organization_id=org,
+        scheme_rules=data.scheme_rules.model_dump(mode="json") if data.scheme_rules else None,
+        **data.model_dump(exclude={"tags", "scheme_rules"}),
+    )
     db.add(row)
     try:
         db.flush()
@@ -650,3 +668,111 @@ def cases(
         items=[case_view(db, row) for row in rows[:limit]],
         next_cursor=rows[limit - 1].id if len(rows) > limit else None,
     )
+
+
+def match_scheme(
+    rules: SchemeRules, answers: SchemeFinderInput
+) -> tuple[str, list[SchemeMatchReason]]:
+    reasons: list[SchemeMatchReason] = []
+    choices = (
+        ("state", rules.states),
+        ("sector", rules.sectors),
+        ("business_stage", rules.business_stages),
+        ("registration_status", rules.registration_statuses),
+        ("funding_need", rules.funding_needs),
+    )
+    for field, options in choices:
+        if not options:
+            continue
+        actual = getattr(answers, field)
+        outcome = (
+            "unknown"
+            if actual is None
+            else (
+                "matched"
+                if actual.casefold() in {option.casefold() for option in options}
+                else "unknown"
+            )
+        )
+        reasons.append(SchemeMatchReason(field=field, outcome=outcome, expected=", ".join(options)))
+    for field in ("age", "investment", "turnover", "annual_family_income"):
+        minimum, maximum = getattr(rules, "min_" + field), getattr(rules, "max_" + field)
+        if minimum is None and maximum is None:
+            continue
+        actual = getattr(answers, field)
+        outcome = (
+            "unknown"
+            if actual is None
+            else (
+                "not_matched"
+                if (minimum is not None and actual < minimum)
+                or (maximum is not None and actual > maximum)
+                else "matched"
+            )
+        )
+        expected = " – ".join(str(value) for value in (minimum, maximum) if value is not None)
+        if minimum is None:
+            expected = "≤ " + expected
+        elif maximum is None:
+            expected = "≥ " + expected
+        reasons.append(SchemeMatchReason(field=field, outcome=outcome, expected=expected))
+    if not rules.criteria_complete:
+        reasons.append(
+            SchemeMatchReason(field="additional_eligibility", outcome="unknown", expected="")
+        )
+    outcomes = {reason.outcome for reason in reasons}
+    status = (
+        "not_matched"
+        if "not_matched" in outcomes
+        else "more_information_needed"
+        if "unknown" in outcomes
+        else "potential_match"
+    )
+    return status, reasons
+
+
+def find_schemes(db: Session, org: UUID, answers: SchemeFinderInput) -> SchemeFinderResult:
+    # Cap work for anonymous requests; do not persist or log questionnaire answers.
+    today = now().date()
+    rows = list(
+        db.scalars(
+            select(KnowledgeItem)
+            .where(
+                KnowledgeItem.organization_id == org,
+                KnowledgeItem.locale == answers.locale,
+                KnowledgeItem.kind == "scheme",
+                KnowledgeItem.state == "published",
+                KnowledgeItem.visibility == "public",
+                KnowledgeItem.scheme_rules.is_not(None),
+                or_(KnowledgeItem.closes_on.is_(None), KnowledgeItem.closes_on >= today),
+            )
+            .order_by(KnowledgeItem.id)
+            .limit(501)
+        )
+    )
+    grouped_tags: dict[UUID, list[str]] = {}
+    for tag in db.scalars(
+        select(KnowledgeTag)
+        .where(
+            KnowledgeTag.organization_id == org,
+            KnowledgeTag.item_id.in_([row.id for row in rows[:500]]),
+        )
+        .order_by(KnowledgeTag.label)
+    ):
+        grouped_tags.setdefault(tag.item_id, []).append(tag.label)
+    results = []
+    for row in rows[:500]:
+        rules = SchemeRules.model_validate(row.scheme_rules)
+        status, reasons = match_scheme(rules, answers)
+        results.append(
+            SchemeMatch(
+                item=view(db, row, tags=grouped_tags.get(row.id, [])),
+                status=status,
+                reasons=reasons,
+            )
+        )
+    priority = {"potential_match": 0, "more_information_needed": 1, "not_matched": 2}
+    results.sort(
+        key=lambda entry: (priority[entry.status], entry.item.title.casefold(), str(entry.item.id))
+    )
+    return SchemeFinderResult(items=results, truncated=len(rows) > 500)

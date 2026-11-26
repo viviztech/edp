@@ -26,7 +26,7 @@ export default async function MentoringAdminPage({ params, searchParams }: {
     .find((item) => !requested || item.organization_id === requested);
   if (!grant) return <main><h1>{text.workspace}</h1><p>{text.error}</p></main>;
   return <main className="program-main">
-    <StaffModuleNav locale={locale} organization={grant.organization_id}
+    <StaffModuleNav locale={locale} organization={grant.organization_id} organizationName={grant.organization_name}
       permissions={grant.permissions} active="mentoring" />
     <header className="program-heading"><div><p className="eyebrow">{text.eyebrow}</p>
       <h1>{text.title}</h1><p>{text.intro}</p></div>

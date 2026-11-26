@@ -1,3 +1,4 @@
+import "../../public-pages.css";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,7 +27,7 @@ export default async function CertificateVerificationPage({
   }
   if (response.status === 404) notFound();
   if (!response.ok) {
-    return <main className="learning-main"><h1>{text.verifyCertificate}</h1>
+    return <main className="learning-main certificate-verification"><h1>{text.verifyCertificate}</h1>
       <p>{text.error}</p></main>;
   }
   const certificate = await response.json() as Certificate;

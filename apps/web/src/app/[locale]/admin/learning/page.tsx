@@ -42,7 +42,7 @@ export default async function LearningAdminPage({
   return <main id="main" tabIndex={-1} className="learning-main">
     <StaffModuleNav
       locale={locale}
-      organization={grant.organization_id}
+      organization={grant.organization_id} organizationName={grant.organization_name}
       permissions={grant.permissions}
       active="learning"
     />

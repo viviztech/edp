@@ -30,6 +30,54 @@ FundingStatus = Literal[
 ]
 
 
+class SchemeRules(BaseModel):
+    """Staff-reviewed, machine-readable subset of the official eligibility criteria."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    government_level: Literal["central", "state"]
+    states: list[str] = Field(default_factory=list, max_length=40)
+    sectors: list[str] = Field(default_factory=list, max_length=40)
+    business_stages: list[str] = Field(default_factory=list, max_length=40)
+    registration_statuses: list[str] = Field(default_factory=list, max_length=40)
+    funding_needs: list[str] = Field(default_factory=list, max_length=40)
+    min_age: int | None = Field(default=None, ge=0, le=120)
+    max_age: int | None = Field(default=None, ge=0, le=120)
+    min_investment: Decimal | None = Field(default=None, ge=0, max_digits=16, decimal_places=2)
+    max_investment: Decimal | None = Field(default=None, ge=0, max_digits=16, decimal_places=2)
+    min_annual_family_income: Decimal | None = Field(
+        default=None, ge=0, max_digits=16, decimal_places=2
+    )
+    max_annual_family_income: Decimal | None = Field(
+        default=None, ge=0, max_digits=16, decimal_places=2
+    )
+    min_turnover: Decimal | None = Field(default=None, ge=0, max_digits=16, decimal_places=2)
+    max_turnover: Decimal | None = Field(default=None, ge=0, max_digits=16, decimal_places=2)
+    criteria_complete: bool = False
+
+    @field_validator(
+        "states", "sectors", "business_stages", "registration_statuses", "funding_needs"
+    )
+    @classmethod
+    def validate_options(cls, values: list[str]) -> list[str]:
+        if any(not value or len(value) > 120 for value in values):
+            raise ValueError("Each option must contain 1 to 120 characters")
+        return list(dict.fromkeys(values))
+
+    @model_validator(mode="after")
+    def validate_rules(self) -> Self:
+        if self.government_level == "state" and not self.states:
+            raise ValueError("State schemes require at least one applicable state")
+        for minimum, maximum in (
+            (self.min_age, self.max_age),
+            (self.min_investment, self.max_investment),
+            (self.min_turnover, self.max_turnover),
+            (self.min_annual_family_income, self.max_annual_family_income),
+        ):
+            if minimum is not None and maximum is not None and minimum > maximum:
+                raise ValueError("Minimum cannot exceed maximum")
+        return self
+
+
 class KnowledgeDraft(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     kind: KnowledgeKind
@@ -55,6 +103,7 @@ class KnowledgeDraft(BaseModel):
     funding_amount_min: Decimal | None = Field(default=None, ge=0, max_digits=16, decimal_places=2)
     funding_amount_max: Decimal | None = Field(default=None, ge=0, max_digits=16, decimal_places=2)
     currency: Literal["INR"] = "INR"
+    scheme_rules: SchemeRules | None = None
 
     @field_validator("official_url")
     @classmethod
@@ -83,6 +132,8 @@ class KnowledgeDraft(BaseModel):
             raise ValueError("Closing date must not precede opening date")
         if self.last_verified_at > datetime.now(UTC).date():
             raise ValueError("Verification date cannot be in the future")
+        if self.kind != "scheme" and self.scheme_rules is not None:
+            raise ValueError("Matching rules are only valid for schemes")
         amounts = (self.funding_amount_min, self.funding_amount_max)
         if any(value is not None for value in amounts):
             if self.kind != "funding":
@@ -206,3 +257,36 @@ class KnowledgeMine(BaseModel):
     next_saved_cursor: UUID | None
     next_interest_cursor: UUID | None
     next_case_cursor: UUID | None
+
+
+class SchemeFinderInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    locale: KnowledgeLocale = "en"
+    state: str | None = Field(default=None, min_length=1, max_length=120)
+    sector: str | None = Field(default=None, min_length=1, max_length=120)
+    business_stage: str | None = Field(default=None, min_length=1, max_length=120)
+    registration_status: str | None = Field(default=None, min_length=1, max_length=120)
+    funding_need: str | None = Field(default=None, min_length=1, max_length=120)
+    age: int | None = Field(default=None, ge=0, le=120)
+    investment: Decimal | None = Field(default=None, ge=0, max_digits=16, decimal_places=2)
+    turnover: Decimal | None = Field(default=None, ge=0, max_digits=16, decimal_places=2)
+    annual_family_income: Decimal | None = Field(
+        default=None, ge=0, max_digits=16, decimal_places=2
+    )
+
+
+class SchemeMatchReason(BaseModel):
+    field: str
+    outcome: Literal["matched", "unknown", "not_matched"]
+    expected: str
+
+
+class SchemeMatch(BaseModel):
+    item: KnowledgeView
+    status: Literal["potential_match", "more_information_needed", "not_matched"]
+    reasons: list[SchemeMatchReason]
+
+
+class SchemeFinderResult(BaseModel):
+    items: list[SchemeMatch]
+    truncated: bool = False

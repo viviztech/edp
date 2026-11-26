@@ -1,0 +1,81 @@
+/* Align workspace content with the landing page while retaining the narrower
+   reading and form widths defined inside each page. */
+main:is(
+  :not([class]),
+  .account-shell,
+  .application-main,
+  .program-main,
+  .learning-main,
+  .admin-home,
+  .cms-main,
+  .crm-main,
+  .meta-main,
+  .notice-main,
+  .definition-main,
+  .content-admin-main,
+  .file-policy-main
+) {
+  width: min(82rem, 90%);
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 3rem) 0 clamp(4rem, 6vw, 6rem);
+}
+
+/* The site header has its own full-width padding. Page headings should align
+   with the workspace content, including when the header stacks on mobile. */
+main :is(header.program-heading, header.learning-heading, header.definition-heading, header.updates-heading) {
+  padding-inline: 0;
+}
+
+/* Use the same clear, navy heading treatment as the landing page without
+   changing the typography of individual cards, forms, or public pages. */
+main:is(
+  .account-shell,
+  .application-main,
+  .program-main:not(.knowledge-main),
+  .admin-home:not(.admin-dashboard),
+  .cms-main,
+  .crm-main,
+  .meta-main,
+  .notice-main,
+  .definition-main,
+  .content-admin-main,
+  .file-policy-main
+) h1,
+main.program-main.knowledge-main:has(> :is(.staff-modules, .participant-modules)) h1,
+main.learning-main .learning-heading h1 {
+  color: #08264b;
+  font-family: Georgia, serif;
+  font-size: clamp(2.15rem, 3.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  margin-block: .35rem .75rem;
+}
+
+html[lang="ta"] main:is(
+  .account-shell,
+  .application-main,
+  .program-main:not(.knowledge-main),
+  .admin-home:not(.admin-dashboard),
+  .cms-main,
+  .crm-main,
+  .meta-main,
+  .notice-main,
+  .definition-main,
+  .content-admin-main,
+  .file-policy-main
+) h1,
+html[lang="ta"] main.program-main.knowledge-main:has(> :is(.staff-modules, .participant-modules)) h1,
+html[lang="ta"] main.learning-main .learning-heading h1 {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+
+@media (max-width: 700px) {
+  main :is(header.program-heading, header.learning-heading, header.definition-heading, header.updates-heading) {
+    gap: 1rem;
+  }
+}

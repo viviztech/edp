@@ -5,6 +5,7 @@ import { isLocale } from "../../../lib/messages";
 import { words } from "../knowledge/content";
 import PublicResources from "./view";
 import "../knowledge/knowledge.css";
+import "./resources.css";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

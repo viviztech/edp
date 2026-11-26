@@ -1,17 +1,24 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { components } from "../../../lib/api-contracts";
 import type { AuthMessages } from "../../../lib/auth-messages";
 import { hasStaffWorkspaceAccess } from "../../../lib/account-access";
-import { applicationHref, type IntakeContext } from "../../../lib/intake-context";
+import { applicationHref, intakeId, type IntakeContext } from "../../../lib/intake-context";
 import type { Locale } from "../../../lib/messages";
 
 type Mode = "login" | "register" | "request-verification" | "verify" | "request-reset" | "reset";
 type Profile = components["schemas"]["Profile"];
 type Session = components["schemas"]["app__modules__identity__schemas__SessionView"];
 
-export default function Account({ text, locale, intake = {} }: { text: AuthMessages; locale: Locale; intake?: IntakeContext }) {
+function staffDestinations(person: Profile | null, preferredOrganization?: string) {
+  const grants = person?.grants.filter(item => hasStaffWorkspaceAccess(item.permissions) && intakeId(item.organization_id)) ?? [];
+  return { grants, preferred: grants.find(item => item.organization_id === preferredOrganization) ?? (grants.length === 1 ? grants[0] : undefined) };
+}
+
+export default function Account({ text, locale, intake = {}, explicitIntake = false }: { text: AuthMessages; locale: Locale; intake?: IntakeContext; explicitIntake?: boolean }) {
+  const router = useRouter();
   const [mode, setMode] = useState<Mode>("login");
   const [profile, setProfile] = useState<Profile | null>(null);
   const [sessions, setSessions] = useState<Session[]>([]);
@@ -22,13 +29,15 @@ export default function Account({ text, locale, intake = {} }: { text: AuthMessa
   async function load() {
     try {
       const response = await fetch("/api/session/me", { cache: "no-store" });
-      if (response.status === 401) { setProfile(null); setSessions([]); return; }
+      if (response.status === 401) { setProfile(null); setSessions([]); return null; }
       if (!response.ok) throw new Error("load");
-      setProfile(await response.json());
+      const person: Profile = await response.json();
+      setProfile(person);
       const devices = await fetch("/api/session/sessions", { cache: "no-store" });
       if (!devices.ok) throw new Error("load");
       setSessions(await devices.json());
-    } catch { setMessage(text.error); } finally { setLoading(false); }
+      return person;
+    } catch { setMessage(text.error); return null; } finally { setLoading(false); }
   }
   useEffect(() => {
     let active = true;
@@ -69,7 +78,11 @@ export default function Account({ text, locale, intake = {} }: { text: AuthMessa
     setBusy(true); setMessage("");
     try {
       await mutate(mode, data); form.reset();
-      if (mode === "login") await load();
+      if (mode === "login") {
+        const person = await load();
+        const { preferred: grant } = staffDestinations(person, intake.organization);
+        if (!explicitIntake && grant) router.push(`/${locale}/admin?${new URLSearchParams({ organization: grant.organization_id })}`);
+      }
       else setMessage(["register", "request-reset", "request-verification"].includes(mode) ? text.accepted : text.completed);
     } catch (error) { showError(error); } finally { setBusy(false); }
   }
@@ -77,11 +90,14 @@ export default function Account({ text, locale, intake = {} }: { text: AuthMessa
     setBusy(true); setMessage("");
     try { await mutate(path, {}); await load(); } catch (error) { showError(error); } finally { setBusy(false); }
   }
+  const { grants: staffGrants, preferred: preferredStaff } = staffDestinations(profile, intake.organization);
   return <section aria-busy={loading || busy}>
     <h1>{text.title}</h1>
     {message && <p role="status">{message}</p>}
     {loading ? <p role="status">{text.loading}</p> : profile ? <>
       <p>{profile.display_name}</p>
+      {preferredStaff && <div className="account-staff-shortcut"><strong>{preferredStaff.organization_name}</strong><Link href={`/${locale}/admin?${new URLSearchParams({ organization: preferredStaff.organization_id })}`}>{text.openDashboard}</Link></div>}
+      {!preferredStaff && staffGrants.length > 1 && <div className="account-staff-shortcut"><strong>{text.chooseStaff}</strong>{staffGrants.map(grant => <Link key={grant.organization_id} href={`/${locale}/admin?${new URLSearchParams({ organization: grant.organization_id })}`}>{grant.organization_name} — {text.openDashboard}</Link>)}</div>}
       <p className="actions"><Link href={applicationHref(locale, intake)}>{text.application}</Link></p>
       <div className="actions"><button disabled={busy} onClick={() => action("logout")}>{text.logout}</button><button disabled={busy} onClick={() => action("logout-all")}>{text.logoutAll}</button></div>
       <h2>{text.sessions}</h2>

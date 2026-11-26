@@ -49,6 +49,9 @@ class KnowledgeItem(Record, Base):
     funding_amount_min: Mapped[Decimal | None] = mapped_column(Numeric(16, 2))
     funding_amount_max: Mapped[Decimal | None] = mapped_column(Numeric(16, 2))
     currency: Mapped[str] = mapped_column(String(3), default="INR")
+    scheme_rules: Mapped[dict[str, object] | None] = mapped_column(
+        JSONB(none_as_null=True), nullable=True
+    )
     state: Mapped[str] = mapped_column(String(16), default="draft")
     version: Mapped[int] = mapped_column(Integer, default=1)
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -57,6 +60,10 @@ class KnowledgeItem(Record, Base):
         UniqueConstraint("id", "organization_id"),
         UniqueConstraint("organization_id", "kind", "slug", "locale"),
         CheckConstraint("kind IN ('scheme','funding','opportunity')", name="knowledge_kind"),
+        CheckConstraint(
+            "scheme_rules IS NULL OR (kind = 'scheme' AND jsonb_typeof(scheme_rules) = 'object')",
+            name="knowledge_scheme_rules_kind",
+        ),
         CheckConstraint("locale IN ('en','ta')", name="knowledge_locale"),
         CheckConstraint("state IN ('draft','published','archived')", name="knowledge_state"),
         CheckConstraint("visibility IN ('public','participants')", name="knowledge_visibility"),

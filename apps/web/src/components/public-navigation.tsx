@@ -1,8 +1,9 @@
 "use client";
 
+import { Dialog } from "@base-ui/react/dialog";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { readIntakeContext } from "../lib/intake-context";
 
 type MenuId = "program" | "support" | "updates";
@@ -19,7 +20,7 @@ type Props = {
   support: Item[];
 };
 
-function LanguageLink({ locale, label }: { locale: Props["locale"]; label: string }) {
+function LanguageLink({ locale, label, onNavigate }: { locale: Props["locale"]; label: string; onNavigate?: React.MouseEventHandler<HTMLAnchorElement> }) {
   const pathname = usePathname();
   const search = useSearchParams();
   const target = locale === "en" ? "ta" : "en";
@@ -33,10 +34,14 @@ function LanguageLink({ locale, label }: { locale: Props["locale"]; label: strin
   if (context.organization) query.set("organization", context.organization);
   if (context.cycle) query.set("cycle", context.cycle);
   // Keep a regular link so the existing unsaved-edit navigation guards can cancel it.
-  return <Link className="site-language" href={path + (query.size ? `?${query}` : "")} lang={target}>{label}</Link>;
+  const href = path + (query.size ? `?${query}` : "");
+  // Permissions Policy is attached to the document, so the finder needs a document navigation.
+  if (/^\/(?:en|ta)\/resources\/?$/.test(path)) return <a className="site-language" href={href} lang={target} onClick={onNavigate}>{label}</a>;
+  return <Link className="site-language" href={href} lang={target} onClick={onNavigate}>{label}</Link>;
 }
 
 export function PublicNavigation({ locale, navigationLabel, labels, program, support }: Props) {
+  const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const lastPointerType = useRef<string | null>(null);
   const updates: Item[] = [
@@ -87,12 +92,15 @@ export function PublicNavigation({ locale, navigationLabel, labels, program, sup
         aria-labelledby={"nav-trigger-" + id}
         hidden={!expanded}
       >
-        {items.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpenMenu(null)}>{item.title}</Link>)}
+        {items.map((item) => /^\/(?:en|ta)\/resources(?:[?#]|$)/.test(item.href)
+          ? <a key={item.href} href={item.href} onClick={() => setOpenMenu(null)}>{item.title}</a>
+          : <Link key={item.href} href={item.href} onClick={() => setOpenMenu(null)}>{item.title}</Link>)}
       </div>
     </div>;
   }
 
-  return <nav className="site-nav" aria-label={navigationLabel}>
+  return <>
+  <nav className="site-nav site-desktop-nav" aria-label={navigationLabel}>
     <Link href={"/" + locale}>{labels.home}</Link>
     {menu("program", labels.program, program)}
     {menu("support", labels.support, support)}
@@ -103,5 +111,57 @@ export function PublicNavigation({ locale, navigationLabel, labels, program, sup
     <Suspense fallback={<span className="site-language">{labels.language}</span>}>
       <LanguageLink locale={locale} label={labels.language} />
     </Suspense>
-  </nav>;
+  </nav>
+  <MobileNavigation key={pathname} locale={locale} navigationLabel={navigationLabel} labels={labels} program={program} support={support} updates={updates} />
+  </>;
+}
+
+function MobileNavigation({ locale, navigationLabel, labels, program, support, updates }: Props & { updates: Item[] }) {
+  const [open, setOpen] = useState(false);
+  // Close and release the modal if the viewport changes to the desktop layout.
+  useEffect(() => {
+    function onResize() { if (window.innerWidth > 1000) setOpen(false); }
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  const closeAfterNavigation: React.MouseEventHandler<HTMLAnchorElement> = (event) => {
+    if (!event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) setOpen(false);
+  };
+  const item = ({ title, href }: Item) => /^\/(?:en|ta)\/resources(?:[?#]|$)/.test(href)
+    ? <a key={href} href={href} onClick={closeAfterNavigation}>{title}</a>
+    : <Link key={href} href={href} onClick={closeAfterNavigation}>{title}</Link>;
+  const group = (title: string, items: Item[]) => <details className="site-drawer-group" key={title}>
+    <summary>{title}</summary>
+    <div className="site-drawer-submenu">{items.map(item)}</div>
+  </details>;
+
+  return <div className="site-mobile-navigation">
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger className="site-menu-button"><span aria-hidden="true" className="site-menu-icon">☰</span>{locale === "ta" ? "பட்டி" : "Menu"}</Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Backdrop className="site-drawer-backdrop" />
+        <Dialog.Popup className="site-drawer">
+          <div className="site-drawer-heading">
+            <Dialog.Title>{navigationLabel}</Dialog.Title>
+            <Dialog.Close className="site-drawer-close" aria-label={locale === "ta" ? "பட்டியை மூடு" : "Close menu"}>×</Dialog.Close>
+          </div>
+          <nav className="site-drawer-nav" aria-label={navigationLabel}>
+            {item({ title: labels.home, href: "/" + locale })}
+            {group(labels.program, program)}
+            {group(labels.support, support)}
+            {group(labels.updates, updates)}
+            {item({ title: labels.contact, href: "/" + locale + "/pages/contact" })}
+            {item({ title: labels.apply, href: "/" + locale + "/pages/apply" })}
+            <div className="site-drawer-actions">
+              <Link href={"/" + locale + "/account"} onClick={closeAfterNavigation}>{labels.account}</Link>
+              <Suspense fallback={<span>{labels.language}</span>}>
+                <LanguageLink locale={locale} label={labels.language} onNavigate={closeAfterNavigation} />
+              </Suspense>
+            </div>
+          </nav>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  </div>;
 }

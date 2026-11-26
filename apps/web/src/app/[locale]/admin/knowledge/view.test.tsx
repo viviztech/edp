@@ -21,7 +21,7 @@ function mockApi(initial: ReturnType<typeof resource>[] = [], reject = false) {
     const body = JSON.parse(String(init.body)) as Record<string, unknown>; writes.push({ body, url, method: init.method });
     if (reject) return response({}, 409);
     const creating = path === `${root}/items`;
-    const allowed = creating ? Object.keys(resource()).filter((key) => !["id", "state", "version", "published_at", "updated_at", "availability"].includes(key))
+    const allowed = creating ? [...Object.keys(resource()).filter((key) => !["id", "state", "version", "published_at", "updated_at", "availability"].includes(key)), "scheme_rules"]
       : init.method === "PATCH" ? [...Object.keys(body).filter((key) => !["id", "state", "version", "published_at", "updated_at", "availability"].includes(key))]
       : ["expected_version", "reason"];
     expect(Object.keys(body).every((key) => allowed.includes(key))).toBe(true);
@@ -57,6 +57,27 @@ describe("staff resource management", () => {
     expect(api.writes[1].body).toEqual({ expected_version: 1, reason: "Official evidence verified" });
     await waitFor(() => expect(screen.getByRole("button", { name: "Return to draft" })).toBeTruthy());
     expect((screen.getByLabelText("Title") as HTMLInputElement).closest("fieldset")?.disabled).toBe(true);
+  });
+
+  it("saves verified scheme rules and preserves them when a draft is edited", async () => {
+    const api = mockApi(); render(<KnowledgeStaff org={org} locale="en" canManage canFunding={false} />);
+    await waitFor(() => expect((screen.getByRole("button", { name: "Create draft" }) as HTMLButtonElement).disabled).toBe(false));
+    const form = fillForm("scheme");
+    fireEvent.click(within(form).getByLabelText("Enable scheme finder rules"));
+    fireEvent.change(within(form).getByLabelText("Government level"), { target: { value: "state" } });
+    fireEvent.change(within(form).getByLabelText("Applicable states / UTs (comma separated)"), { target: { value: "Tamil Nadu, Kerala" } });
+    fireEvent.change(within(form).getByLabelText("Sectors (comma separated)"), { target: { value: "Services, Manufacturing" } });
+    fireEvent.change(within(form).getByLabelText("Maximum annual family income (₹)"), { target: { value: "250000" } });
+    fireEvent.submit(form);
+    await screen.findByText("Saved.");
+    expect(api.writes[0].body.scheme_rules).toEqual(expect.objectContaining({ government_level: "state", states: ["Tamil Nadu", "Kerala"], sectors: ["Services", "Manufacturing"], max_annual_family_income: "250000", criteria_complete: false }));
+    expect((screen.getByLabelText("Applicable states / UTs (comma separated)") as HTMLInputElement).value).toBe("Tamil Nadu, Kerala");
+    fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Updated scheme title" } });
+    fireEvent.change(screen.getByLabelText("Reason for change"), { target: { value: "Correct title" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Resource editor" }));
+    await waitFor(() => expect(api.writes).toHaveLength(2));
+    expect(api.writes[1].method).toBe("PATCH");
+    expect(api.writes[1].body.scheme_rules).toEqual(api.writes[0].body.scheme_rules);
   });
 
   it("requires saving unsaved content before publishing and whitelists update fields", async () => {

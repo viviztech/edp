@@ -21,7 +21,7 @@ describe("anonymous resource discovery", () => {
     const view = render(<PublicResources locale="en" failed={false} filters={{}} data={{ items: [resource({ official_url: "javascript:alert(1)" })], next_cursor: null }} />);
     expect(screen.queryByRole("link", { name: "Official source" })).toBeNull(); view.unmount();
     render(<PublicResources locale="ta" failed filters={{}} data={null} />);
-    expect(screen.getByRole("status").textContent).toBe(words.ta.error);
+    expect(screen.getByText(words.ta.error).getAttribute("role")).toBe("status");
     expect(screen.queryByText(words.ta.empty)).toBeNull();
   });
 });

@@ -19,6 +19,7 @@ import 'features/participant_support/public_resources_page.dart';
 import 'features/participant_support/public_resource_detail.dart';
 import 'features/alumni/alumni_page.dart';
 import 'features/alumni/updates_page.dart';
+import 'features/schemes/scheme_finder_page.dart';
 
 final localeProvider = NotifierProvider<LocaleController, Locale>(
   LocaleController.new,
@@ -42,6 +43,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/', builder: (_, _) => const PublicHome()),
       GoRoute(path: '/pages', builder: (_, _) => const PublicPages()),
+      GoRoute(
+        path: '/find-schemes',
+        builder: (_, _) => const SchemeFinderPage(),
+      ),
       GoRoute(
         path: '/pages/:slug',
         builder: (_, state) => PublicPages(slug: state.pathParameters['slug']),
@@ -469,6 +474,14 @@ class PublicHome extends ConsumerWidget {
                       ).toString(),
                     );
                   },
+                ),
+                const SizedBox(height: 12),
+                _HomeLink(
+                  title: Localizations.localeOf(context).languageCode == 'ta'
+                      ? 'திட்டங்களைக் கண்டறியுங்கள்'
+                      : 'Find schemes',
+                  icon: Icons.search,
+                  onTap: () => context.push('/find-schemes'),
                 ),
                 const SizedBox(height: 12),
                 _HomeLink(

@@ -3770,6 +3770,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/knowledge/organizations/{org}/scheme-assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Suggest Business Fields */
+        post: operations["suggest_business_fields_api_v1_knowledge_organizations__org__scheme_assistant_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/knowledge/organizations/{org}/items": {
         parameters: {
             query?: never;
@@ -4006,6 +4023,23 @@ export interface paths {
         get: operations["public_list_api_v1_public_organizations__org__knowledge_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/organizations/{org}/knowledge/find-schemes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Find Schemes */
+        post: operations["find_schemes_api_v1_public_organizations__org__knowledge_find_schemes_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5675,6 +5709,46 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+        };
+        /** AssistantFields */
+        AssistantFields: {
+            /** State */
+            state: string | null;
+            /** Sector */
+            sector: string | null;
+            /** Business Stage */
+            business_stage: string | null;
+            /** Registration Status */
+            registration_status: string | null;
+            /** Funding Need */
+            funding_need: string | null;
+            /** Age */
+            age: number | null;
+            /** Investment */
+            investment: number | null;
+            /** Turnover */
+            turnover: number | null;
+            /** Annual Family Income */
+            annual_family_income: number | null;
+        };
+        /** AssistantRequest */
+        AssistantRequest: {
+            /** Description */
+            description: string;
+            /**
+             * Locale
+             * @enum {string}
+             */
+            locale: "en" | "ta";
+            /**
+             * Consent
+             * @constant
+             */
+            consent: true;
+        };
+        /** AssistantResult */
+        AssistantResult: {
+            fields: components["schemas"]["AssistantFields"];
         };
         /** AttachmentInput */
         AttachmentInput: {
@@ -9145,6 +9219,7 @@ export interface components {
              * @constant
              */
             currency: "INR";
+            scheme_rules?: components["schemas"]["SchemeRules-Input"] | null;
         };
         /** KnowledgeEdit */
         KnowledgeEdit: {
@@ -9217,6 +9292,7 @@ export interface components {
              * @constant
              */
             currency: "INR";
+            scheme_rules?: components["schemas"]["SchemeRules-Input"] | null;
             /** Expected Version */
             expected_version: number;
             /** Reason */
@@ -9381,6 +9457,7 @@ export interface components {
              * @constant
              */
             currency: "INR";
+            scheme_rules?: components["schemas"]["SchemeRules-Output"] | null;
             /**
              * Id
              * Format: uuid
@@ -12333,6 +12410,150 @@ export interface components {
             section_code: "executive_summary" | "problem" | "solution" | "product_service" | "customer_segments" | "market" | "competition" | "value_proposition" | "business_model" | "pricing" | "sales_marketing" | "operations" | "team" | "investment" | "revenue_assumptions" | "expense_assumptions" | "break_even_inputs" | "funding_requirement" | "risks" | "milestones";
             /** Body */
             body: string;
+        };
+        /** SchemeFinderInput */
+        SchemeFinderInput: {
+            /**
+             * Locale
+             * @default en
+             * @enum {string}
+             */
+            locale: "en" | "ta";
+            /** State */
+            state?: string | null;
+            /** Sector */
+            sector?: string | null;
+            /** Business Stage */
+            business_stage?: string | null;
+            /** Registration Status */
+            registration_status?: string | null;
+            /** Funding Need */
+            funding_need?: string | null;
+            /** Age */
+            age?: number | null;
+            /** Investment */
+            investment?: number | string | null;
+            /** Turnover */
+            turnover?: number | string | null;
+            /** Annual Family Income */
+            annual_family_income?: number | string | null;
+        };
+        /** SchemeFinderResult */
+        SchemeFinderResult: {
+            /** Items */
+            items: components["schemas"]["SchemeMatch"][];
+            /**
+             * Truncated
+             * @default false
+             */
+            truncated: boolean;
+        };
+        /** SchemeMatch */
+        SchemeMatch: {
+            item: components["schemas"]["KnowledgeView"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "potential_match" | "more_information_needed" | "not_matched";
+            /** Reasons */
+            reasons: components["schemas"]["SchemeMatchReason"][];
+        };
+        /** SchemeMatchReason */
+        SchemeMatchReason: {
+            /** Field */
+            field: string;
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "matched" | "unknown" | "not_matched";
+            /** Expected */
+            expected: string;
+        };
+        /**
+         * SchemeRules
+         * @description Staff-reviewed, machine-readable subset of the official eligibility criteria.
+         */
+        "SchemeRules-Input": {
+            /**
+             * Government Level
+             * @enum {string}
+             */
+            government_level: "central" | "state";
+            /** States */
+            states?: string[];
+            /** Sectors */
+            sectors?: string[];
+            /** Business Stages */
+            business_stages?: string[];
+            /** Registration Statuses */
+            registration_statuses?: string[];
+            /** Funding Needs */
+            funding_needs?: string[];
+            /** Min Age */
+            min_age?: number | null;
+            /** Max Age */
+            max_age?: number | null;
+            /** Min Investment */
+            min_investment?: number | string | null;
+            /** Max Investment */
+            max_investment?: number | string | null;
+            /** Min Annual Family Income */
+            min_annual_family_income?: number | string | null;
+            /** Max Annual Family Income */
+            max_annual_family_income?: number | string | null;
+            /** Min Turnover */
+            min_turnover?: number | string | null;
+            /** Max Turnover */
+            max_turnover?: number | string | null;
+            /**
+             * Criteria Complete
+             * @default false
+             */
+            criteria_complete: boolean;
+        };
+        /**
+         * SchemeRules
+         * @description Staff-reviewed, machine-readable subset of the official eligibility criteria.
+         */
+        "SchemeRules-Output": {
+            /**
+             * Government Level
+             * @enum {string}
+             */
+            government_level: "central" | "state";
+            /** States */
+            states?: string[];
+            /** Sectors */
+            sectors?: string[];
+            /** Business Stages */
+            business_stages?: string[];
+            /** Registration Statuses */
+            registration_statuses?: string[];
+            /** Funding Needs */
+            funding_needs?: string[];
+            /** Min Age */
+            min_age?: number | null;
+            /** Max Age */
+            max_age?: number | null;
+            /** Min Investment */
+            min_investment?: string | null;
+            /** Max Investment */
+            max_investment?: string | null;
+            /** Min Annual Family Income */
+            min_annual_family_income?: string | null;
+            /** Max Annual Family Income */
+            max_annual_family_income?: string | null;
+            /** Min Turnover */
+            min_turnover?: string | null;
+            /** Max Turnover */
+            max_turnover?: string | null;
+            /**
+             * Criteria Complete
+             * @default false
+             */
+            criteria_complete: boolean;
         };
         /** ScoreInput */
         ScoreInput: {
@@ -22529,6 +22750,41 @@ export interface operations {
             };
         };
     };
+    suggest_business_fields_api_v1_knowledge_organizations__org__scheme_assistant_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistantRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     staff_list_api_v1_knowledge_organizations__org__items_get: {
         parameters: {
             query?: {
@@ -23156,6 +23412,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["KnowledgeList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    find_schemes_api_v1_public_organizations__org__knowledge_find_schemes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SchemeFinderInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchemeFinderResult"];
                 };
             };
             /** @description Validation Error */

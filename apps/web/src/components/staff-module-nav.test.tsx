@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { StaffModuleNav } from "./staff-module-nav";
 import { applicationAdminMessages } from "../lib/application-admin-messages";
 import { cmsMessages } from "../lib/cms-messages";
@@ -7,9 +7,54 @@ import { crmMessages } from "../lib/crm-messages";
 import { metaMessages } from "../lib/meta-messages";
 import { programMessages } from "../lib/program-messages";
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe("staff module navigation", () => {
+  it("shows the selected organization and toggles the mobile menu", () => {
+    render(<StaffModuleNav locale="en" organization="org-1" organizationName="District office" permissions={["system.access", "knowledge.manage"]} active="knowledge" />);
+    expect(screen.getByText("District office")).toBeTruthy();
+    const overview = screen.getByRole("link", { name: "Overview" });
+    expect(overview.getAttribute("href")).toBe("/en/admin?organization=org-1");
+    expect(screen.getByRole("link", { name: "Resources and funding" }).getAttribute("aria-current")).toBe("page");
+    const menu = screen.getByRole("button", { name: "Admin menu" });
+    expect(menu.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(menu);
+    expect(menu.getAttribute("aria-expanded")).toBe("true");
+    const mobileLink = within(screen.getByRole("dialog")).getByRole("link", { name: "Resources and funding" });
+    mobileLink.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    fireEvent.click(mobileLink);
+    expect(menu.getAttribute("aria-expanded")).toBe("false");
+  });
+  it("keeps the desktop shortcut and toggle in sync", () => {
+    render(<StaffModuleNav locale="en" organization="org-1" permissions={["system.access"]} />);
+    const toggle = screen.getByRole("button", { name: "Toggle sidebar" });
+    const sidebar = toggle.closest("aside");
+    expect(sidebar?.getAttribute("data-collapsed")).toBe("false");
+    fireEvent.keyDown(window, { key: "b", ctrlKey: true });
+    expect(sidebar?.getAttribute("data-collapsed")).toBe("true");
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(toggle);
+    expect(sidebar?.getAttribute("data-collapsed")).toBe("false");
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  });
+  it("opens the mobile menu with the keyboard shortcut", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} }));
+    render(<StaffModuleNav locale="en" organization="org-1" permissions={["system.access"]} />);
+    const menu = screen.getByRole("button", { name: "Admin menu" });
+    const sidebar = menu.closest("aside");
+    fireEvent.keyDown(window, { key: "b", ctrlKey: true });
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect(sidebar?.getAttribute("data-collapsed")).toBe("false");
+    fireEvent.keyDown(window, { key: "b", ctrlKey: true });
+    expect(menu.getAttribute("aria-expanded")).toBe("false");
+  });
+  it("labels the mobile admin menu in Tamil", () => {
+    render(<StaffModuleNav locale="ta" organization="org-1" permissions={["knowledge.manage"]} />);
+    const menu = screen.getByRole("button", { name: "நிர்வாக மெனு" });
+    expect(menu.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(menu);
+    expect(menu.getAttribute("aria-expanded")).toBe("true");
+  });
   it("links policy administration only with scoped file-policy view rights", () => {
     const view = render(<StaffModuleNav locale="ta" organization="org-files" permissions={["files.policy.view"]} active="filePolicies" />);
     const link = screen.getByRole("link", { name: "கோப்புக் கொள்கைகள்" });
@@ -22,7 +67,7 @@ describe("staff module navigation", () => {
     expect(screen.queryByRole("link", { name: "Media metadata" })).toBeNull();
     view.rerender(<StaffModuleNav locale="ta" organization="org-media" permissions={["cms.asset.view"]} active="media" />);
     expect(screen.getByRole("link", { name: "ஊடக விவரங்கள்" }).getAttribute("href")).toBe("/ta/admin/media?organization=org-media");
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(within(screen.getByRole("navigation")).getAllByRole("link")).toHaveLength(1);
     view.rerender(<StaffModuleNav locale="en" organization="org-content" permissions={["cms.editorial.create", "cms.asset.publish"]} />);
     expect(screen.queryByRole("navigation")).toBeNull();
   });
@@ -45,7 +90,7 @@ describe("staff module navigation", () => {
     const link = screen.getByRole("link", { name: "Reports and impact" });
     expect(link.getAttribute("href")).toBe("/en/admin/reports?organization=org-report");
     expect(link.getAttribute("aria-current")).toBe("page");
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(within(screen.getByRole("navigation")).getAllByRole("link")).toHaveLength(1);
   });
   it("links only to modules granted for the selected organization", () => {
     render(<StaffModuleNav locale="en" organization="org-1" permissions={["cms.page.view", "crm.lead.view"]} variant="tiles" />);
@@ -60,7 +105,7 @@ describe("staff module navigation", () => {
 
   it("marks the active module without adding an ungranted link", () => {
     render(<StaffModuleNav locale="ta" organization="org-2" permissions={["meta.integration.view"]} active="meta" />);
-    const link = screen.getByRole("link");
+    const link = within(screen.getByRole("navigation")).getByRole("link");
     expect(link.getAttribute("href")).toBe("/ta/admin/meta?organization=org-2");
     expect(link.getAttribute("aria-current")).toBe("page");
   });
@@ -69,27 +114,27 @@ describe("staff module navigation", () => {
     render(<StaffModuleNav locale="en" organization="org-3" permissions={["application.form.view"]} variant="tiles" />);
     const link = screen.getByText(applicationAdminMessages.en.workspace).closest("a");
     expect(link?.getAttribute("href")).toBe("/en/admin/application-definitions?organization=org-3");
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(within(screen.getByRole("navigation")).getAllByRole("link")).toHaveLength(1);
   });
   it("links program administration only with program view permission", () => {
     render(<StaffModuleNav locale="en" organization="org-4" permissions={["program.view"]} variant="tiles" />);
     const link = screen.getByText(programMessages.en.workspace).closest("a");
     expect(link?.getAttribute("href")).toBe("/en/admin/programs?organization=org-4");
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(within(screen.getByRole("navigation")).getAllByRole("link")).toHaveLength(1);
   });
   it.each(["knowledge.manage", "funding.manage"])("links knowledge for scoped %s access", (permission) => {
     render(<StaffModuleNav locale="en" organization="org-5" permissions={[permission]} active="knowledge" />);
     const link = screen.getByRole("link", { name: "Resources and funding" });
     expect(link.getAttribute("href")).toBe("/en/admin/knowledge?organization=org-5");
     expect(link.getAttribute("aria-current")).toBe("page");
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(within(screen.getByRole("navigation")).getAllByRole("link")).toHaveLength(1);
   });
   it("links the helpdesk only with scoped ticket access", () => {
     const view = render(<StaffModuleNav locale="en" organization="org-6" permissions={["ticket.view"]} active="helpdesk" />);
     const link = screen.getByRole("link", { name: "Helpdesk" });
     expect(link.getAttribute("href")).toBe("/en/admin/helpdesk?organization=org-6");
     expect(link.getAttribute("aria-current")).toBe("page");
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(within(screen.getByRole("navigation")).getAllByRole("link")).toHaveLength(1);
     view.rerender(<StaffModuleNav locale="en" organization="org-6" permissions={["system.access"]} />);
     expect(screen.queryByRole("link", { name: "Helpdesk" })).toBeNull();
   });

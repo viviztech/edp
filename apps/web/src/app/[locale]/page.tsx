@@ -1,18 +1,26 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, BookOpen, Compass, Lightbulb, Sprout } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ClipboardList, Compass, Lightbulb, Search, Sprout } from "lucide-react";
+import { LandingBanners } from "../../components/LandingBanners";
 import { isLocale, messages } from "../../lib/messages";
 import { starterPageList } from "../../lib/public-site-content";
 
 const homeCopy = {
   en: {
     label: "Entrepreneurship Development Program",
-    headline: "An idea is a beginning. Build what comes next.",
-    intro: "A guided path for people exploring entrepreneurship—from learning the essentials to shaping a business plan and finding support along the way.",
-    journeyLink: "Explore the journey", applicationLink: "Explore applications",
-    heroFrom: "START WITH AN IDEA", heroTo: "BUILD TOWARD IMPACT", statusLabel: "Program update",
+    headline: "Support for every step of your business journey.",
+    intro: "Explore entrepreneurship training, government schemes and resources to help you take your next step.",
+    journeyLink: "Find schemes", applicationLink: "Explore applications",
+    heroCaption: "Entrepreneurship, opportunity and inclusion",
+    servicesEyebrow: "Services and information", servicesTitle: "How can we help you?",
+    servicesIntro: "Find the right information and take the next step in your entrepreneurship journey.",
+    services: [
+      { title: "Find government schemes", body: "Explore central and state schemes for your business.", action: "Explore schemes" },
+      { title: "Explore the program", body: "Learn about training, eligibility and program benefits.", action: "View program information" },
+      { title: "Applications and account", body: "Sign in to access your account and explore applications.", action: "Go to your account" },
+    ],
+    statusLabel: "Program update",
     journeyEyebrow: "The journey", journeyTitle: "Every venture starts somewhere.",
     journeyIntro: "The program is designed to bring the steps of entrepreneurship into one connected experience.",
     steps: [
@@ -37,10 +45,18 @@ const homeCopy = {
   },
   ta: {
     label: "தொழில்முனைவோர் மேம்பாட்டுத் திட்டம்",
-    headline: "ஒரு யோசனைதான் தொடக்கம். அடுத்த படியை உருவாக்குங்கள்.",
-    intro: "தொழில்முனைவை ஆராய்பவர்களுக்கான வழிகாட்டப்பட்ட பாதை—அடிப்படைகளைக் கற்றுக்கொள்வதிலிருந்து தொழில் திட்டத்தை உருவாக்கி, தேவையான ஆதரவை அறிந்துகொள்வது வரை.",
-    journeyLink: "பயணத்தை அறிக", applicationLink: "விண்ணப்பங்களைப் பார்க்க",
-    heroFrom: "யோசனையுடன் தொடங்குங்கள்", heroTo: "மாற்றத்தை நோக்கி வளருங்கள்", statusLabel: "திட்ட அறிவிப்பு",
+    headline: "உங்கள் தொழில் பயணத்தின் ஒவ்வொரு படிக்கும் துணை.",
+    intro: "உங்கள் அடுத்த படிக்கு உதவும் தொழில்முனைவோர் பயிற்சி, அரசுத் திட்டங்கள் மற்றும் வளங்களை ஆராயுங்கள்.",
+    journeyLink: "திட்டங்களைக் கண்டறியுங்கள்", applicationLink: "விண்ணப்பங்களைப் பார்க்க",
+    heroCaption: "தொழில்முனைவு, வாய்ப்பு மற்றும் உள்ளடக்கம்",
+    servicesEyebrow: "சேவைகளும் தகவல்களும்", servicesTitle: "உங்களுக்கு எவ்வாறு உதவலாம்?",
+    servicesIntro: "உங்களுக்குத் தேவையான தகவலைக் கண்டறிந்து தொழில்முனைவின் அடுத்த படியை எடுங்கள்.",
+    services: [
+      { title: "அரசுத் திட்டங்களைக் கண்டறிக", body: "உங்கள் தொழிலுக்கான மத்திய மற்றும் மாநிலத் திட்டங்களை ஆராயுங்கள்.", action: "திட்டங்களைப் பார்க்க" },
+      { title: "திட்டத்தைப் பற்றி அறிக", body: "பயிற்சி, தகுதி மற்றும் திட்டப் பயன்களைப் பற்றி அறியுங்கள்.", action: "திட்டத் தகவல்களைப் பார்க்க" },
+      { title: "விண்ணப்பங்களும் கணக்கும்", body: "உங்கள் கணக்கை அணுகவும் விண்ணப்பங்களைப் பார்க்கவும் உள்நுழையுங்கள்.", action: "உங்கள் கணக்கிற்குச் செல்லுங்கள்" },
+    ],
+    statusLabel: "திட்ட அறிவிப்பு",
     journeyEyebrow: "உங்கள் பயணம்", journeyTitle: "ஒவ்வொரு தொழிலும் ஓர் இடத்தில் தொடங்குகிறது.",
     journeyIntro: "தொழில்முனைவின் படிகளை ஒரே தொடர்ச்சியான அனுபவமாக இணைக்கும் வகையில் இந்தத் திட்டம் வடிவமைக்கப்பட்டுள்ளது.",
     steps: [
@@ -96,21 +112,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <h1 id="home-title">{copy.headline}</h1>
         <p className="landing-lead">{copy.intro}</p>
         <div className="landing-actions">
-          <a className="landing-button landing-button-primary" href="#journey">{copy.journeyLink}<ArrowRight size={18} aria-hidden="true" /></a>
+          <a className="landing-button landing-button-primary" href={`/${locale}/resources#scheme-finder-title`}>{copy.journeyLink}<ArrowRight size={18} aria-hidden="true" /></a>
           <Link className="landing-button landing-button-text" href={"/" + locale + "/account"}>{copy.applicationLink}<ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
       </div>
-      <div className="landing-hero-visual" aria-hidden="true">
-        <div className="landing-visual-grid" />
-        <div className="landing-orbit landing-orbit-one" />
-        <div className="landing-orbit landing-orbit-two" />
-        <div className="landing-visual-label landing-visual-label-top"><span>01</span>{copy.heroFrom}</div>
-        <div className="landing-visual-center"><Image src="/cse-logo.png" width={180} height={180} alt="" priority /></div>
-        <div className="landing-visual-label landing-visual-label-bottom"><span>04</span>{copy.heroTo}</div>
-      </div>
+      <div className="landing-hero-visual"><LandingBanners locale={locale} /><p>{copy.heroCaption}</p></div>
     </section>
 
     <div className="landing-status" role="status"><span className="landing-status-mark" aria-hidden="true" /><strong>{copy.statusLabel}</strong><span>{text.availability}</span></div>
+
+    <section className="landing-section landing-services" aria-labelledby="services-title">
+      <div className="landing-section-heading"><p className="landing-kicker">{copy.servicesEyebrow}</p><h2 id="services-title">{copy.servicesTitle}</h2><p>{copy.servicesIntro}</p></div>
+      <div className="landing-service-grid">{copy.services.map((service, index) => {
+        const Icon = [Search, BookOpen, ClipboardList][index];
+        const href = index === 0 ? `/${locale}/resources#scheme-finder-title` : index === 1 ? `/${locale}/pages/about` : `/${locale}/account`;
+        const content = <><span className="landing-service-icon"><Icon size={23} aria-hidden="true" /></span><h3>{service.title}</h3><p>{service.body}</p><span className="landing-service-action">{service.action}<ArrowRight size={17} aria-hidden="true" /></span></>;
+        return index === 0 ? <a className="landing-service-card" key={service.title} href={href}>{content}</a> : <Link className="landing-service-card" key={service.title} href={href}>{content}</Link>;
+      })}</div>
+    </section>
 
     <section id="journey" className="landing-section landing-journey" aria-labelledby="journey-title">
       <div className="landing-section-heading"><p className="landing-kicker">{copy.journeyEyebrow}</p><h2 id="journey-title">{copy.journeyTitle}</h2><p>{copy.journeyIntro}</p></div>

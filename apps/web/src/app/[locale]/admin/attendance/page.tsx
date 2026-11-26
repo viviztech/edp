@@ -32,7 +32,7 @@ export default async function AttendanceAdminPage({
   return <main className="program-main">
     <StaffModuleNav
       locale={locale}
-      organization={grant.organization_id}
+      organization={grant.organization_id} organizationName={grant.organization_name}
       permissions={grant.permissions}
       active="attendance"
     />

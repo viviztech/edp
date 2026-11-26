@@ -24,7 +24,7 @@ export default async function BusinessStaffPage({ params, searchParams }: {
     .find((item) => !requested || item.organization_id === requested);
   if (!grant) return <main><h1>Business tracking</h1><p>Access unavailable.</p></main>;
   return <main className="program-main business-main">
-    <StaffModuleNav locale={locale} organization={grant.organization_id}
+    <StaffModuleNav locale={locale} organization={grant.organization_id} organizationName={grant.organization_name}
       permissions={grant.permissions} active="businesses" />
     <BusinessStaff org={grant.organization_id} locale={locale}
       canManage={grant.permissions.includes("business.track.manage")} />

@@ -1,3 +1,4 @@
+import "../../../public-pages.css";
 import { notFound } from "next/navigation";
 import type { components } from "../../../../../lib/api-contracts";
 import { toolsCopy } from "../../../../../lib/business-tools-copy";

@@ -20,7 +20,7 @@ export default async function Enquiries({ params, searchParams }: {
   if (!grant) return <main id="main" tabIndex={-1}><p>{t.denied}</p></main>;
   return <main id="main" tabIndex={-1} className="cms-main"><p className="eyebrow">{grant.organization_name}</p><h1>{t.workspace}</h1>
     <nav className="actions" aria-label={locale === "en" ? "Organizations" : "நிறுவனங்கள்"}>{grants.map(value => <a key={value.organization_id} href={`?organization=${value.organization_id}`}>{value.organization_name}</a>)}</nav>
-    <StaffModuleNav locale={locale} organization={grant.organization_id} permissions={grant.permissions} active="enquiries" />
+    <StaffModuleNav locale={locale} organization={grant.organization_id} organizationName={grant.organization_name} permissions={grant.permissions} active="enquiries" />
     <EnquiryInbox key={grant.organization_id} org={grant.organization_id} locale={locale} permissions={grant.permissions} />
   </main>;
 }

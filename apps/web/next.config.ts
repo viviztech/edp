@@ -26,7 +26,9 @@ const config: NextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "X-Frame-Options", value: "DENY" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-    ] }, { source: "/api/reports/organizations/:org/exports/:id/download/:token", headers: [
+    ] }, ...["en", "ta"].map((locale) => ({ source: `/${locale}/resources`, headers: [
+      { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
+    ] })), { source: "/api/reports/organizations/:org/exports/:id/download/:token", headers: [
       { key: "Referrer-Policy", value: "no-referrer" },
     ] }];
   },

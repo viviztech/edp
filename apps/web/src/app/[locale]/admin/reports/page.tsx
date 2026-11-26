@@ -21,7 +21,7 @@ export default async function ReportsPage({ params, searchParams }: {
   const grant = profile.grants.filter((entry) => entry.permissions.some((permission) => ["report.view", "impact.manage"].includes(permission)))
     .find((entry) => !requested || entry.organization_id === requested);
   if (!grant) return <main id="main"><h1>{t.reports}</h1><p>{t.access}</p></main>;
-  return <main id="main" className="program-main impact-main"><StaffModuleNav locale={locale} organization={grant.organization_id} permissions={grant.permissions} active="reports" />
+  return <main id="main" className="program-main impact-main"><StaffModuleNav locale={locale} organization={grant.organization_id} organizationName={grant.organization_name} permissions={grant.permissions} active="reports" />
     <ReportsWorkspace key={`${grant.organization_id}-${locale}`} org={grant.organization_id} locale={locale}
       canView={grant.permissions.includes("report.view")} canExport={grant.permissions.includes("report.export")} canManage={grant.permissions.includes("impact.manage")} /></main>;
 }

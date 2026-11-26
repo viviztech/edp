@@ -4,6 +4,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { components } from "../../../../lib/api-contracts";
 import { FundingHistory, ResourceCard, statusLabel, words, type Locale, type Resource } from "../../knowledge/content";
 import { knowledgeMutation } from "../../knowledge/view";
+import { SchemeRulesEditor } from "./scheme-rules";
+import { Button } from "../../../../components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../../components/ui/card";
+import { Input } from "../../../../components/ui/input";
+import { Textarea } from "../../../../components/ui/textarea";
 
 type Draft = components["schemas"]["KnowledgeCreate"];
 type Batch = components["schemas"]["KnowledgeList"];
@@ -50,7 +55,7 @@ function writable(item: Draft): Draft {
     tags: item.tags ?? [], application_process: item.application_process, documents: item.documents ?? [], official_url: item.official_url,
     opens_on: item.opens_on ?? null, closes_on: item.closes_on ?? null, last_verified_at: item.last_verified_at,
     visibility: item.visibility ?? "public", contact: item.contact ?? "", funding_amount_min: item.funding_amount_min ?? null,
-    funding_amount_max: item.funding_amount_max ?? null, currency: "INR" };
+    funding_amount_max: item.funding_amount_max ?? null, currency: "INR", scheme_rules: item.scheme_rules ?? null };
 }
 
 function ResourceEditor({ item, locale, busy, onDirty, submit }: { item: Resource | null; locale: Locale; busy: boolean;
@@ -67,43 +72,48 @@ function ResourceEditor({ item, locale, busy, onDirty, submit }: { item: Resourc
     ["sector", t.sector, 120], ["geography", t.geography, 120]] as const;
   const proseFields = [["description", t.description, 10000], ["eligibility", t.eligibility, 5000],
     ["benefits", t.benefits, 5000], ["application_process", t.process, 5000]] as const;
-  return <section className="program-panel"><h2>{s.editor}</h2><p>{s.hint}</p>
+  return <Card>
+    <CardHeader><CardTitle><h2>{s.editor}</h2></CardTitle><CardDescription>{s.hint}</CardDescription></CardHeader>
+    <CardContent className="flex flex-col gap-4">
     {item && <p>{s.revision} {item.version} · {item.state === "draft" ? s.draftState : s[item.state]}</p>}
     {!editable && <p>{s.readonly}</p>}
     <form aria-label={s.editor} onSubmit={(event) => { event.preventDefault();
       void submit({ ...writable(fields), tags: tags.split(",").map((value) => value.trim()).filter(Boolean),
         documents: documents.split("\n").map((value) => value.trim()).filter(Boolean) }, reason, "save");
     }}><fieldset disabled={busy || !editable} style={{ border: 0, padding: 0, minWidth: 0 }}>
-      <div className="program-grid"><label>{t.kind}<select name="kind" disabled={!!item} value={fields.kind} onChange={(event) => {
+      <div className="grid gap-4 md:grid-cols-2 [&_label]:grid [&_label]:gap-2 [&_label]:text-sm [&_label]:font-medium [&_select]:min-h-8 [&_select]:w-full [&_select]:rounded-lg [&_select]:border [&_select]:border-input [&_select]:bg-background [&_select]:px-2"><label>{t.kind}<select name="kind" disabled={!!item} value={fields.kind} onChange={(event) => {
         set("kind", event.target.value as Draft["kind"]);
+        if (event.target.value !== "scheme") set("scheme_rules", null);
         if (event.target.value !== "funding") { set("funding_amount_min", null); set("funding_amount_max", null); }
       }}>
         {(["scheme", "funding", "opportunity"] as const).map((kind) => <option key={kind} value={kind}>{t[kind]}</option>)}
       </select></label><label>{s.language}<select name="locale" disabled={!!item} value={fields.locale} onChange={(event) => set("locale", event.target.value as Locale)}>
         <option value="en">English</option><option value="ta">தமிழ்</option></select></label>
-      <label>{s.slug}<input disabled={!!item} required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={120} value={fields.slug} onChange={(event) => set("slug", event.target.value)} /></label>
-      {textFields.map(([key, label, max]) => <label key={key}>{label}<input required maxLength={max} value={fields[key]} onChange={(event) => set(key, event.target.value)} /></label>)}
-      {proseFields.map(([key, label, max]) => <label key={key}>{label}<textarea required={key !== "benefits"} maxLength={max} value={fields[key] ?? ""} onChange={(event) => set(key, event.target.value)} /></label>)}
-      <label>{s.tags}<input maxLength={4020} value={tags} onChange={(event) => { setTags(event.target.value); setContentDirty(true); onDirty(true); }} /></label>
-      <label>{s.documents}<textarea maxLength={6030} value={documents} onChange={(event) => { setDocuments(event.target.value); setContentDirty(true); onDirty(true); }} /></label>
-      <label>{s.url}<input required type="url" maxLength={2000} value={fields.official_url} onChange={(event) => set("official_url", event.target.value)} /></label>
-      <label>{t.opens}<input type="date" value={fields.opens_on ?? ""} onChange={(event) => set("opens_on", event.target.value || null)} /></label>
-      <label>{t.closes}<input type="date" min={fields.opens_on ?? undefined} value={fields.closes_on ?? ""} onChange={(event) => set("closes_on", event.target.value || null)} /></label>
-      <label>{t.verified}<input required type="date" max={new Date().toISOString().slice(0, 10)} value={fields.last_verified_at} onChange={(event) => set("last_verified_at", event.target.value)} /></label>
+      <label>{s.slug}<Input disabled={!!item} required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={120} value={fields.slug} onChange={(event) => set("slug", event.target.value)} /></label>
+      {textFields.map(([key, label, max]) => <label key={key}>{label}<Input required maxLength={max} value={fields[key]} onChange={(event) => set(key, event.target.value)} /></label>)}
+      {proseFields.map(([key, label, max]) => <label key={key}>{label}<Textarea required={key !== "benefits"} maxLength={max} value={fields[key] ?? ""} onChange={(event) => set(key, event.target.value)} /></label>)}
+      <label>{s.tags}<Input maxLength={4020} value={tags} onChange={(event) => { setTags(event.target.value); setContentDirty(true); onDirty(true); }} /></label>
+      <label>{s.documents}<Textarea maxLength={6030} value={documents} onChange={(event) => { setDocuments(event.target.value); setContentDirty(true); onDirty(true); }} /></label>
+      <label>{s.url}<Input required type="url" maxLength={2000} value={fields.official_url} onChange={(event) => set("official_url", event.target.value)} /></label>
+      <label>{t.opens}<Input type="date" value={fields.opens_on ?? ""} onChange={(event) => set("opens_on", event.target.value || null)} /></label>
+      <label>{t.closes}<Input type="date" min={fields.opens_on ?? undefined} value={fields.closes_on ?? ""} onChange={(event) => set("closes_on", event.target.value || null)} /></label>
+      <label>{t.verified}<Input required type="date" max={new Date().toISOString().slice(0, 10)} value={fields.last_verified_at} onChange={(event) => set("last_verified_at", event.target.value)} /></label>
       <label>{s.visibility}<select name="visibility" value={fields.visibility} onChange={(event) => set("visibility", event.target.value as Draft["visibility"])}>
         <option value="public">{s.public}</option><option value="participants">{s.participants}</option></select></label>
-      <label>{t.contact}<input maxLength={1000} value={fields.contact ?? ""} onChange={(event) => set("contact", event.target.value)} /></label>
+      <label>{t.contact}<Input maxLength={1000} value={fields.contact ?? ""} onChange={(event) => set("contact", event.target.value)} /></label>
       {fields.kind === "funding" && ([ ["funding_amount_min", s.min], ["funding_amount_max", s.max] ] as const).map(([key, label]) =>
-        <label key={key}>{label}<input type="number" min="0" step="0.01" value={fields[key] ?? ""} onChange={(event) => set(key, event.target.value || null)} /></label>)}
-      </div></fieldset>
-      {item && <label>{s.reason}<textarea required maxLength={500} value={reason} disabled={busy} onChange={(event) => { setReason(event.target.value); onDirty(true); }} /></label>}
-      {editable && <p><button disabled={busy || (!!item && !reason.trim())}>{item ? s.save : s.create}</button></p>}
+        <label key={key}>{label}<Input type="number" min="0" step="0.01" value={fields[key] ?? ""} onChange={(event) => set(key, event.target.value || null)} /></label>)}
+      </div>
+      {fields.kind === "scheme" && <SchemeRulesEditor locale={locale} value={fields.scheme_rules ?? null} onChange={(rules) => set("scheme_rules", rules)} />}
+      </fieldset>
+      {item && <label className="mt-4 grid gap-2 text-sm font-medium">{s.reason}<Textarea required maxLength={500} value={reason} disabled={busy} onChange={(event) => { setReason(event.target.value); onDirty(true); }} /></label>}
+      {editable && <p><Button type="submit" disabled={busy || (!!item && !reason.trim())}>{item ? s.save : s.create}</Button></p>}
     </form>
     {item && contentDirty && <p>{s.saveFirst}</p>}
-    {item && <p>{item.state === "draft" ? <button disabled={busy || contentDirty || !reason.trim()} onClick={() => void submit(fields, reason, "publish")}>{s.publish}</button>
-      : <button disabled={busy || contentDirty || !reason.trim()} onClick={() => void submit(fields, reason, "draft")}>{s.draft}</button>}{" "}
-      {item.state !== "archived" && <button disabled={busy || contentDirty || !reason.trim()} onClick={() => void submit(fields, reason, "archive")}>{s.archive}</button>}</p>}
-  </section>;
+    {item && <p>{item.state === "draft" ? <Button disabled={busy || contentDirty || !reason.trim()} onClick={() => void submit(fields, reason, "publish")}>{s.publish}</Button>
+      : <Button variant="outline" disabled={busy || contentDirty || !reason.trim()} onClick={() => void submit(fields, reason, "draft")}>{s.draft}</Button>}{" "}
+      {item.state !== "archived" && <Button variant="destructive" disabled={busy || contentDirty || !reason.trim()} onClick={() => void submit(fields, reason, "archive")}>{s.archive}</Button>}</p>}
+  </CardContent></Card>;
 }
 
 export default function KnowledgeStaff({ org, locale, canManage, canFunding }: { org: string; locale: Locale; canManage: boolean; canFunding: boolean }) {
@@ -176,27 +186,27 @@ export default function KnowledgeStaff({ org, locale, canManage, canFunding }: {
       else { const batch = await response.json() as History; setHistory((old) => ({ items: [...(old?.items ?? []), ...batch.items], next_cursor: batch.next_cursor })); }
     } catch { setMessage(t.error); } finally { setBusy(false); }
   }
-  return <><header className="program-heading"><div><p className="eyebrow">K01</p><h1>{s.title}</h1></div></header>
+  return <div className="flex flex-col gap-4"><header className="program-heading"><div><p className="eyebrow">K01</p><h1>{s.title}</h1></div></header>
     <p role="status">{loading ? t.loading : message}</p>
-    {message && <button disabled={loading || busy || dirty} onClick={() => { setLoading(true); setMessage(""); void load(); }}>{t.retry}</button>}
-    {needsRefresh && <button disabled={loading || busy} onClick={() => void refreshSelected()}>{s.refresh}</button>}
-    {canManage && <><p><button disabled={busy || loading} onClick={() => void select(null)}>{s.new}</button></p>
+    {message && <Button className="self-start" variant="outline" disabled={loading || busy || dirty} onClick={() => { setLoading(true); setMessage(""); void load(); }}>{t.retry}</Button>}
+    {needsRefresh && <Button className="self-start" variant="outline" disabled={loading || busy} onClick={() => void refreshSelected()}>{s.refresh}</Button>}
+    {canManage && <><p><Button variant="outline" disabled={busy || loading} onClick={() => void select(null)}>{s.new}</Button></p>
       <ResourceEditor key={editorKey} item={selected} locale={locale} busy={busy || loading} onDirty={setDirty} submit={submit} />
       {selected && <details><summary>{s.latest}</summary><ResourceCard item={selected} locale={locale} /></details>}
-      {history && <section className="program-panel"><h2>{s.history}</h2><ol>{history.items.map((event) => <li key={event.id}>
+      {history && <Card><CardHeader><CardTitle><h2>{s.history}</h2></CardTitle></CardHeader><CardContent><ol>{history.items.map((event) => <li key={event.id}>
         {s.revision} {event.version} · {actionLabels[event.action] ?? s.recorded} · <time dateTime={event.created_at}>{new Date(event.created_at).toLocaleString(locale)}</time>
         <p style={{ overflowWrap: "anywhere" }}>{event.reason}</p></li>)}</ol>
-        {history.next_cursor && <button disabled={busy} onClick={() => void more("history")}>{t.more}</button>}</section>}
-      <section aria-label={t.title}>{!loading && !items.length && <p>{t.empty}</p>}{items.map((item) => <ResourceCard key={item.id} item={item} locale={locale}>
+        {history.next_cursor && <Button variant="outline" disabled={busy} onClick={() => void more("history")}>{t.more}</Button>}</CardContent></Card>}
+      <section className="grid gap-4" aria-label={t.title}>{!loading && !items.length && <p>{t.empty}</p>}{items.map((item) => <ResourceCard key={item.id} item={item} locale={locale}>
         <p>{item.state === "draft" ? s.draftState : s[item.state]} · {s.revision} {item.version}</p>
-        <button disabled={busy || loading} onClick={() => void select(item)}>{s.edit}</button></ResourceCard>)}</section>
-      {cursor && <button disabled={busy} onClick={() => void more("resources")}>{t.more}</button>}
+        <Button disabled={busy || loading} onClick={() => void select(item)}>{s.edit}</Button></ResourceCard>)}</section>
+      {cursor && <Button className="self-start" variant="outline" disabled={busy} onClick={() => void more("resources")}>{t.more}</Button>}
     </>}
-    {canFunding && <section aria-label={s.queue}><h2>{s.queue}</h2><p>{t.reported}</p>
-      {!loading && !cases.items.length && <p>{s.none}</p>}{cases.items.map((item) => <article key={item.id} className="program-panel" aria-label={item.item_title}>
-        <h3>{item.item_title}</h3><p>{s.participant}: {item.participant_id}</p><p>{t.status}: {statusLabel(item.status, locale)}</p>
-        <FundingHistory item={item} locale={locale} /></article>)}
-      {cases.next_cursor && <button disabled={busy} onClick={() => void more("cases")}>{t.more}</button>}
+    {canFunding && <section className="grid gap-4" aria-label={s.queue}><h2>{s.queue}</h2><p>{t.reported}</p>
+      {!loading && !cases.items.length && <p>{s.none}</p>}{cases.items.map((item) => <Card key={item.id} aria-label={item.item_title}><CardHeader><CardTitle><h3>{item.item_title}</h3></CardTitle></CardHeader><CardContent>
+        <p>{s.participant}: {item.participant_id}</p><p>{t.status}: {statusLabel(item.status, locale)}</p>
+        <FundingHistory item={item} locale={locale} /></CardContent></Card>)}
+      {cases.next_cursor && <Button disabled={busy} onClick={() => void more("cases")}>{t.more}</Button>}
     </section>}
-  </>;
+  </div>;
 }

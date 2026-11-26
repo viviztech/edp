@@ -23,7 +23,7 @@ export default async function ContentAdminPage({ params, searchParams }: {
   const grant = profile.grants.find(entry => (!organization || entry.organization_id === organization) && entry.permissions.includes("cms.editorial.view"));
   if (!grant) return <main id="main" tabIndex={-1}><h1>{text.title}</h1><p>{text.denied}</p></main>;
   return <main id="main" tabIndex={-1} className="content-admin-main">
-    <StaffModuleNav locale={locale} organization={grant.organization_id} permissions={grant.permissions} active="content" />
+    <StaffModuleNav locale={locale} organization={grant.organization_id} organizationName={grant.organization_name} permissions={grant.permissions} active="content" />
     <h1>{text.title}</h1><p>{text.intro}</p>
     <EditorialWorkspace key={`${locale}-${grant.organization_id}`} org={grant.organization_id} locale={locale} permissions={grant.permissions} />
   </main>;

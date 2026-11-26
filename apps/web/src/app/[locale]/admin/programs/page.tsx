@@ -26,7 +26,7 @@ export default async function ProgramsPage({ params, searchParams }: {
   const grant = grants.find((item) => !requested || item.organization_id === requested);
   if (!grant) return <main><h1>{text.workspace}</h1><p>{text.error}</p><Link href={`/${locale}/admin`}>Admin</Link></main>;
   return <main className="program-main">
-    <StaffModuleNav locale={locale} organization={grant.organization_id} permissions={grant.permissions} active="programs" />
+    <StaffModuleNav locale={locale} organization={grant.organization_id} organizationName={grant.organization_name} permissions={grant.permissions} active="programs" />
     <header className="program-heading"><div><p className="eyebrow">{text.eyebrow}</p><h1>{text.title}</h1><p>{text.intro}</p></div><Link href={`/${locale}/admin?organization=${grant.organization_id}`}>Admin</Link></header>
     <ProgramWorkspace key={grant.organization_id} org={grant.organization_id} locale={locale} permissions={grant.permissions} />
   </main>;

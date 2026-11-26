@@ -1,0 +1,26 @@
+/* Public scheme discovery follows the landing page measure and surface treatment. */
+.resources-public.program-main { width: min(82rem, 90%); max-width: none; margin-inline: auto; padding: clamp(2.5rem, 4vw, 4rem) 0 clamp(3.5rem, 6vw, 5.5rem); }
+.resources-public .program-heading { display: block; margin: 0 0 2rem; padding: 0 0 2rem; border-bottom: 1px solid #d1dce8; }
+.resources-public .program-heading .eyebrow { margin: 0 0 .7rem; color: #18558e; font-size: .75rem; font-weight: 800; letter-spacing: .105em; text-transform: uppercase; }
+.resources-public .program-heading h1 { max-width: 20ch; margin: 0; color: #102e50; font: 700 clamp(2.4rem, 4vw, 3.8rem)/1.15 Georgia, serif; letter-spacing: -.025em; overflow-wrap: anywhere; }
+html[lang="ta"] .resources-public .program-heading h1 { font-family: Arial, sans-serif; font-size: clamp(2rem, 3.7vw, 3.3rem); line-height: 1.35; letter-spacing: 0; }
+.resources-public .program-heading p:last-child { max-width: 42rem; margin: 1rem 0 0; color: #4c5d71; font-size: 1.05rem; }
+.resources-public .program-panel { padding: clamp(1.2rem, 2.5vw, 2rem); border: 1px solid #d1dce8; border-radius: 0; box-shadow: none; }
+.resources-public .scheme-finder { border-top: 4px solid #19588f; }
+.resources-public .scheme-finder > h2 { margin-bottom: .5rem; color: #102e50; font: 700 clamp(1.6rem, 2.2vw, 2.1rem)/1.25 Georgia, serif; }
+html[lang="ta"] .resources-public .scheme-finder > h2 { font-family: Arial, sans-serif; line-height: 1.4; }
+.resources-public .scheme-finder > p { max-width: 65rem; color: #4c5d71; }
+.resources-public .scheme-finder > section:first-of-type { margin: 1.5rem 0; padding: 1.25rem; background: #eef4fa; border-left: 4px solid #c49738; }
+.resources-public .scheme-finder > section:first-of-type h3 { margin: 0; color: #102e50; }
+.resources-public .scheme-finder > section:first-of-type p { margin: 0; }
+.resources-public .scheme-finder > form { margin-top: 1.5rem; }
+.resources-public .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.resources-public button { border-radius: 0; }
+.resources-public > form { margin-top: 2rem; }
+.resources-public > section[aria-label] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.resources-public > section[aria-label] > .program-panel { margin: 0; }
+.resources-public > p { color: #4c5d71; }
+@media (max-width: 700px) {
+  .resources-public .program-grid, .resources-public > section[aria-label] { grid-template-columns: 1fr; }
+  .resources-public .scheme-finder > section:first-of-type { padding: 1rem; }
+}

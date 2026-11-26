@@ -4,8 +4,9 @@ from uuid import UUID
 from fastapi import APIRouter, Query, Request, Response
 
 from app.modules.identity.routes import DB, Principal
-from app.modules.identity.service import require_permission
-from app.modules.knowledge import service
+from app.modules.identity.security import AuthError
+from app.modules.identity.service import require_permission, throttle
+from app.modules.knowledge import scheme_assistant, service
 from app.modules.knowledge.schemas import (
     FundingCaseCreate,
     FundingCaseList,
@@ -22,7 +23,10 @@ from app.modules.knowledge.schemas import (
     KnowledgeMine,
     KnowledgeSavedView,
     KnowledgeView,
+    SchemeFinderInput,
+    SchemeFinderResult,
 )
+from app.modules.knowledge.scheme_assistant import AssistantRequest, AssistantResult
 
 router = APIRouter(prefix="/api/v1/knowledge/organizations/{org}", tags=["knowledge"])
 public_router = APIRouter(
@@ -32,9 +36,26 @@ Filters = Annotated[KnowledgeFilters, Query()]
 Limit = Annotated[int, Query(ge=1, le=100)]
 
 
+@router.post("/scheme-assistant", response_model=AssistantResult)
+def suggest_business_fields(
+    org: UUID, data: AssistantRequest, db: DB, identity: Principal
+) -> AssistantResult:
+    if not scheme_assistant.configured():
+        raise AuthError("assistant_unavailable", 503)
+    # Shared and per-account durable windows limit exposure to provider costs.
+    throttle(db, "scheme_ai:global", "all", 100)
+    throttle(db, "scheme_ai:user", str(identity[0].id), 5)
+    return scheme_assistant.extract(data)
+
+
 @public_router.get("", response_model=KnowledgeList)
 def public_list(org: UUID, db: DB, filters: Filters) -> KnowledgeList:
     return service.listing(db, org, audience="public", filters=filters)
+
+
+@public_router.post("/find-schemes", response_model=SchemeFinderResult)
+def find_schemes(org: UUID, data: SchemeFinderInput, db: DB) -> SchemeFinderResult:
+    return service.find_schemes(db, org, data)
 
 
 @public_router.get("/{item_id}", response_model=KnowledgeView)

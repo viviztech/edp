@@ -1,3 +1,4 @@
+import "../../public-pages.css";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";

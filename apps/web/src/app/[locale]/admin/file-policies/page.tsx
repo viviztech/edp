@@ -22,7 +22,7 @@ export default async function FilePolicies({ params, searchParams }: {
   return <main id="main" tabIndex={-1} className="file-policy-main">
     <p className="eyebrow">{grant.organization_name}</p><h1>{t.title}</h1><p>{t.intro}</p><p className="notice">{t.boundary}</p>
     <nav className="actions" aria-label={locale === "en" ? "Organizations" : "நிறுவனங்கள்"}>{grants.map(value => <a key={value.organization_id} href={`?organization=${value.organization_id}`}>{value.organization_name}</a>)}</nav>
-    <StaffModuleNav locale={locale} organization={grant.organization_id} permissions={grant.permissions} active="filePolicies" />
+    <StaffModuleNav locale={locale} organization={grant.organization_id} organizationName={grant.organization_name} permissions={grant.permissions} active="filePolicies" />
     <FilePolicyWorkspace key={`${locale}:${grant.organization_id}`} org={grant.organization_id} locale={locale} permissions={grant.permissions} />
   </main>;
 }

@@ -24,7 +24,7 @@ export default async function BusinessPlansAdminPage({ params, searchParams }: {
     .find((item) => !requested || item.organization_id === requested);
   if (!grant) return <main><h1>Business plan reviews</h1><p>Access unavailable.</p></main>;
   return <main className="program-main">
-    <StaffModuleNav locale={locale} organization={grant.organization_id}
+    <StaffModuleNav locale={locale} organization={grant.organization_id} organizationName={grant.organization_name}
       permissions={grant.permissions} active="mentoring" />
     <header className="program-heading"><div><p className="eyebrow">B01</p>
       <h1>{locale === "ta" ? "வணிகத் திட்ட மதிப்பாய்வுகள்" : "Business plan reviews"}</h1></div>

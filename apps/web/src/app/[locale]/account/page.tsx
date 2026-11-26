@@ -11,5 +11,5 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
   if (query.organization !== undefined && !intakeId(query.organization)) notFound();
   const intake = readIntakeContext(query, process.env.PUBLIC_ORGANIZATION_ID);
   if (query.cycle !== undefined && (!intakeId(query.cycle) || !intake.organization)) notFound();
-  return <main id="main" tabIndex={-1} className="account-shell"><Account text={authMessages[locale]} locale={locale} intake={intake} /></main>;
+  return <main id="main" tabIndex={-1} className="account-shell"><Account text={authMessages[locale]} locale={locale} intake={intake} explicitIntake={query.organization !== undefined || query.cycle !== undefined} /></main>;
 }

@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight, Bell, BookOpen, Building2, ClipboardList, FilePenLine, Handshake, ListChecks, Network, ScanLine, UsersRound } from "lucide-react";
+import { ArrowUpRight, Bell, BookOpen, Building2, ClipboardList, FilePenLine, Handshake, LayoutDashboard, ListChecks, Network, ScanLine, UsersRound } from "lucide-react";
+import { StaffSidebarFrame } from "./staff-sidebar-frame";
+import { SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "./ui/sidebar";
 import { attendanceMessages } from "../lib/attendance-messages";
 import { applicationAdminMessages } from "../lib/application-admin-messages";
 import { authMessages } from "../lib/auth-messages";
@@ -79,12 +81,13 @@ const modules = [
   { key: "reports", route: "reports", permission: "report.view", Icon: ListChecks },
 ] as const;
 
-export function StaffModuleNav({ locale, organization, permissions, variant = "tabs", active }: {
+export function StaffModuleNav({ locale, organization, organizationName, permissions, variant = "tabs", active }: {
   locale: Locale;
   organization: string;
+  organizationName?: string;
   permissions: string[];
   variant?: "tabs" | "tiles";
-  active?: ModuleKey;
+  active?: ModuleKey | "dashboard";
 }) {
   const labels: Record<ModuleKey, string> = {
     filePolicies: locale === "ta" ? "கோப்புக் கொள்கைகள்" : "File policies",
@@ -113,17 +116,22 @@ export function StaffModuleNav({ locale, organization, permissions, variant = "t
     || (module.key === "knowledge" && permissions.includes("funding.manage"))
     || (module.key === "reports" && permissions.includes("impact.manage"))
   );
-  if (available.length === 0) return null;
-  return <nav className={"staff-modules staff-modules-" + variant} aria-label={authMessages[locale].staff}>
-    {available.map(({ key, route, Icon }) => <Link
-      key={key}
-      className="staff-module"
-      href={`/${locale}/admin/${route}?organization=${organization}`}
-      aria-current={active === key ? "page" : undefined}
-    >
+  if (available.length === 0 && (variant === "tiles" || !permissions.includes("system.access"))) return null;
+  if (variant === "tiles") return <nav className="staff-modules staff-modules-tiles" aria-label={authMessages[locale].staff}>
+    {available.map(({ key, route, Icon }) => <Link key={key} className="staff-module" href={`/${locale}/admin/${route}?organization=${encodeURIComponent(organization)}`}>
       <span className="staff-module-icon" aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span>
-      <span className="staff-module-copy"><strong>{labels[key]}</strong>{variant === "tiles" && <small>{descriptions[locale][key]}</small>}</span>
-      {variant === "tiles" && <ArrowUpRight className="staff-module-arrow" size={20} aria-hidden="true" />}
+      <span className="staff-module-copy"><strong>{labels[key]}</strong><small>{descriptions[locale][key]}</small></span>
+      <ArrowUpRight className="staff-module-arrow" size={20} aria-hidden="true" />
     </Link>)}
   </nav>;
+  const overview = locale === "ta" ? "முகப்பு" : "Overview";
+  const navigation = <nav aria-label={authMessages[locale].staff}><SidebarGroup>
+    <SidebarGroupLabel>{locale === "ta" ? "பணியிடம்" : "Workspace"}</SidebarGroupLabel>
+    <SidebarGroupContent><SidebarMenu>
+      {permissions.includes("system.access") && <SidebarMenuItem><SidebarMenuButton isActive={active === "dashboard"} render={<Link href={`/${locale}/admin?organization=${encodeURIComponent(organization)}`} aria-current={active === "dashboard" ? "page" : undefined} aria-label={overview} title={overview} />}><LayoutDashboard /><span>{overview}</span></SidebarMenuButton></SidebarMenuItem>}
+      {available.map(({ key, route, Icon }) => <SidebarMenuItem key={key}><SidebarMenuButton isActive={active === key} render={<Link href={`/${locale}/admin/${route}?organization=${encodeURIComponent(organization)}`} aria-current={active === key ? "page" : undefined} aria-label={labels[key]} title={labels[key]} />}><Icon /><span>{labels[key]}</span></SidebarMenuButton></SidebarMenuItem>)}
+    </SidebarMenu></SidebarGroupContent>
+  </SidebarGroup></nav>;
+  const currentPage = active && active !== "dashboard" ? labels[active] : overview;
+  return <StaffSidebarFrame locale={locale} organizationName={organizationName} currentPage={currentPage}>{navigation}</StaffSidebarFrame>;
 }

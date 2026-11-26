@@ -29,7 +29,7 @@ export default async function ApplicationDefinitionsPage({
   const grant = grants.find((item) => !requested || item.organization_id === requested);
   if (!grant) return <main id="main" tabIndex={-1}><h1>{text.workspace}</h1><p>{text.error}</p><Link href={`/${locale}/admin`}>Admin</Link></main>;
   return <main id="main" tabIndex={-1} className="definition-main">
-    <StaffModuleNav locale={locale} organization={grant.organization_id} permissions={grant.permissions} active="applicationDefinitions" />
+    <StaffModuleNav locale={locale} organization={grant.organization_id} organizationName={grant.organization_name} permissions={grant.permissions} active="applicationDefinitions" />
     <header className="definition-heading">
       <div><p className="eyebrow">{text.eyebrow}</p><h1>{text.title}</h1><p>{text.intro}</p></div>
       <Link href={`/${locale}/admin?organization=${grant.organization_id}`}>Admin</Link>

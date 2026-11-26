@@ -120,6 +120,7 @@ export default function KnowledgeWorkspace({ org, locale }: { org: string; local
       onClick={() => void mutate("funding-cases", { item_id: item.id })}>{t.start}</button>}
   </p>;
   return <><header className="program-heading"><div><p className="eyebrow">K01</p><h1>{t.title}</h1><p>{t.intro}</p></div></header>
+    <p><a href={`/${locale}/resources#scheme-finder-title`}>{locale === "ta" ? "உங்கள் தொழிலுக்கான திட்டங்களைக் கண்டறியுங்கள்" : "Find schemes for your business"}</a></p>
     <ResourceFilters locale={locale} disabled={busy || loading} onSubmit={(event) => {
       event.preventDefault(); const filters = new URLSearchParams({ locale, limit: "25" });
       for (const [key, value] of new FormData(event.currentTarget)) if (String(value).trim()) filters.set(key, String(value).trim());

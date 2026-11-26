@@ -1,0 +1,42 @@
+/* Public information uses the same outer measure as the home page; article text stays easy to read. */
+.public-detail .public-detail-shell,
+.public-index .public-index-shell,
+.editorial-public .editorial-public-shell {
+  width: min(82rem, 90%);
+  max-width: none;
+  margin-inline: auto;
+}
+.public-detail .public-detail-shell,
+.public-index .public-index-shell,
+.editorial-public .editorial-public-shell { padding-bottom: clamp(3.5rem, 6vw, 5.5rem); }
+.public-article, .public-side, .public-index-group, .editorial-public-grid > a { min-width: 0; }
+.public-article h1, .public-index h1, .editorial-public h1 {
+  color: #102e50;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.public-topic h2, .public-index-group h2, .editorial-public-grid h2 { color: #102e50; font-weight: 700; overflow-wrap: anywhere; }
+.public-intro, .public-index-lead, .public-topic p, .editorial-public-intro { color: #4c5d71; }
+.public-index-grid a, .editorial-public-grid a { border-color: #d1dce8; }
+.public-index-grid a:hover, .editorial-public-grid a:hover { border-color: #19588f; background: #eef4fa; }
+.editorial-detail-body { max-width: 72ch; margin-top: 2rem; color: #425a78; font-size: 1.05rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.editorial-detail-date { color: #526784; }
+@media (max-width: 700px) {
+  .public-detail .public-detail-shell, .public-index .public-index-shell, .editorial-public .editorial-public-shell { width: 90%; }
+  .public-article h1, .public-index h1, .editorial-public h1 { font-size: clamp(2.1rem, 8vw, 3.1rem); }
+  html[lang="ta"] .public-article h1, html[lang="ta"] .public-index h1, html[lang="ta"] .editorial-public h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); line-height: 1.35; }
+}
+/* Standalone public verification and shared business pages keep their own readable cards. */
+.certificate-verification.learning-main, main.tools-public {
+  width: min(82rem, 90%);
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 4vw, 4rem) 0 clamp(3.5rem, 6vw, 5.5rem);
+}
+.certificate-verification .certificate-card { max-width: 60rem; }
+.tools-public .tools-card { width: 100%; max-width: 42rem; border: 1px solid #d1dce8; border-top: 4px solid #19588f; border-radius: 0; background: #fff; }
+.tools-public h1 { color: #102e50; font-weight: 700; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.tools-public > ul { max-width: 60rem; padding: 0; list-style: none; }
+.tools-public > ul li { margin: 0 0 1rem; padding: 1.25rem; border: 1px solid #d1dce8; background: #fff; }
+.tools-public > ul h2 { margin-top: 0; }

@@ -16,6 +16,6 @@ export default async function Cms({params,searchParams}:{params:Promise<{locale:
  if(!grant) return <main id="main"><p>{t.unavailable}</p></main>;
  return <main id="main" className="cms-main"><p className="eyebrow">{grant.organization_name}</p><h1>{t.workspace}</h1>
  <nav className="actions">{grants.map(g=><a key={g.organization_id} href={`?organization=${g.organization_id}`}>{g.organization_name}</a>)}</nav>
- <StaffModuleNav locale={locale} organization={grant.organization_id} permissions={grant.permissions} active="pages" />
+ <StaffModuleNav locale={locale} organization={grant.organization_id} organizationName={grant.organization_name} permissions={grant.permissions} active="pages" />
  <Editor key={grant.organization_id} org={grant.organization_id} permissions={grant.permissions} locale={locale}/></main>;
 }
