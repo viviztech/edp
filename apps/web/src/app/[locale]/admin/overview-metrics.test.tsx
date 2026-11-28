@@ -1,7 +1,9 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import type { components } from "../../../lib/api-contracts";
 import { OverviewMetrics, reportWindow } from "./overview-metrics";
+
+afterEach(cleanup);
 
 describe("admin overview metrics", () => {
   it("uses a 30-day inclusive UTC reporting window", () => {
