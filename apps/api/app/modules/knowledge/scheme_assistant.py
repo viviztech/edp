@@ -37,20 +37,25 @@ class AssistantResult(BaseModel):
 
 # Keep the provider's schema simple: application validation enforces size/range limits.
 _PROPERTIES = {
-    **{key: {"type": ["string", "null"]} for key in (
-        "state", "sector", "business_stage", "registration_status", "funding_need"
-    )},
+    **{
+        key: {"type": ["string", "null"]}
+        for key in ("state", "sector", "business_stage", "registration_status", "funding_need")
+    },
     "age": {"type": ["integer", "null"]},
-    **{key: {"type": ["number", "null"]} for key in (
-        "investment", "turnover", "annual_family_income"
-    )},
+    **{
+        key: {"type": ["number", "null"]}
+        for key in ("investment", "turnover", "annual_family_income")
+    },
 }
 
 
 def configured() -> bool:
     settings = get_settings()
-    return bool(settings.scheme_ai_enabled and settings.scheme_ai_openai_api_key
-                and settings.scheme_ai_openai_model)
+    return bool(
+        settings.scheme_ai_enabled
+        and settings.scheme_ai_openai_api_key
+        and settings.scheme_ai_openai_model
+    )
 
 
 def extract(data: AssistantRequest) -> AssistantResult:
@@ -69,9 +74,19 @@ def extract(data: AssistantRequest) -> AssistantResult:
             "to short English terms. Convert clearly stated amounts to Indian rupees."
         ),
         "input": data.description,
-        "text": {"format": {"type": "json_schema", "name": "business_details", "strict": True,
-                             "schema": {"type": "object", "additionalProperties": False,
-                                        "properties": _PROPERTIES, "required": list(_PROPERTIES)}}},
+        "text": {
+            "format": {
+                "type": "json_schema",
+                "name": "business_details",
+                "strict": True,
+                "schema": {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "properties": _PROPERTIES,
+                    "required": list(_PROPERTIES),
+                },
+            }
+        },
     }
     try:
         # Do not log the request, response, credentials or user text.
@@ -80,7 +95,9 @@ def extract(data: AssistantRequest) -> AssistantResult:
             timeout=httpx.Timeout(5.0, connect=3.0), follow_redirects=False
         ) as client:
             with client.stream(
-                "POST", "https://api.openai.com/v1/responses", json=payload,
+                "POST",
+                "https://api.openai.com/v1/responses",
+                json=payload,
                 headers={
                     "Authorization": (
                         "Bearer " + settings.scheme_ai_openai_api_key.get_secret_value()
@@ -96,8 +113,13 @@ def extract(data: AssistantRequest) -> AssistantResult:
         raw = json.loads(chunks)
         if raw.get("status") != "completed":
             raise ValueError("provider response incomplete")
-        outputs = [part["text"] for item in raw.get("output", []) if item.get("type") == "message"
-                   for part in item.get("content", []) if part.get("type") == "output_text"]
+        outputs = [
+            part["text"]
+            for item in raw.get("output", [])
+            if item.get("type") == "message"
+            for part in item.get("content", [])
+            if part.get("type") == "output_text"
+        ]
         if len(outputs) != 1 or len(outputs[0]) > 8192:
             raise ValueError("invalid provider response")
         return AssistantResult(fields=AssistantFields.model_validate_json(outputs[0]))

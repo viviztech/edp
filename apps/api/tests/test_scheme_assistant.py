@@ -69,9 +69,19 @@ def test_extract_uses_structured_output_and_validates_provider_response(monkeypa
     fields = {name: None for name in assistant._PROPERTIES}
     fields.update(state="Tamil Nadu", sector="food")
     response = MagicMock()
-    response.iter_bytes.return_value = [json.dumps({"status": "completed", "output": [
-        {"type": "message", "content": [{"type": "output_text", "text": json.dumps(fields)}]}
-    ]}).encode()]
+    response.iter_bytes.return_value = [
+        json.dumps(
+            {
+                "status": "completed",
+                "output": [
+                    {
+                        "type": "message",
+                        "content": [{"type": "output_text", "text": json.dumps(fields)}],
+                    }
+                ],
+            }
+        ).encode()
+    ]
     client = MagicMock()
     client.__enter__.return_value = client
     client.stream.return_value.__enter__.return_value = response
@@ -83,9 +93,19 @@ def test_extract_uses_structured_output_and_validates_provider_response(monkeypa
     assert kwargs["json"]["text"]["format"]["strict"] is True
     assert kwargs["json"]["input"] == request().description
     fields["age"] = 999
-    response.iter_bytes.return_value = [json.dumps({"status": "completed", "output": [
-        {"type": "message", "content": [{"type": "output_text", "text": json.dumps(fields)}]}
-    ]}).encode()]
+    response.iter_bytes.return_value = [
+        json.dumps(
+            {
+                "status": "completed",
+                "output": [
+                    {
+                        "type": "message",
+                        "content": [{"type": "output_text", "text": json.dumps(fields)}],
+                    }
+                ],
+            }
+        ).encode()
+    ]
     with pytest.raises(AuthError) as error:
         assistant.extract(request())
     assert error.value.status == 503
