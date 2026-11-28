@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { LandingBanners } from "./LandingBanners";
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("landing banners", () => {
   it("starts with the entrepreneurs banner and switches only when a visitor selects another", () => {
@@ -19,6 +19,26 @@ describe("landing banners", () => {
     expect(screen.getByRole("img").getAttribute("alt")).toContain("entrepreneurs at work");
     expect(first.getAttribute("aria-pressed")).toBe("false");
     expect(second.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("advances automatically and lets visitors pause the slideshow", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }));
+    render(<LandingBanners locale="en" />);
+    act(() => vi.advanceTimersByTime(6000));
+    expect(screen.getByRole("img").getAttribute("src")).toContain("banner-2.jpeg");
+    fireEvent.click(screen.getByRole("button", { name: "Pause slideshow" }));
+    act(() => vi.advanceTimersByTime(6000));
+    expect(screen.getByRole("img").getAttribute("src")).toContain("banner-2.jpeg");
+  });
+
+  it("does not autoplay when reduced motion is preferred", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} }));
+    render(<LandingBanners locale="en" />);
+    act(() => vi.advanceTimersByTime(6000));
+    expect(screen.getByRole("img").getAttribute("src")).toContain("banner-1.jpeg");
+    expect(screen.getByRole("button", { name: "Play slideshow" })).toBeTruthy();
   });
 
   it("provides Tamil names and image descriptions", () => {

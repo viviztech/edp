@@ -12,7 +12,6 @@ const homeCopy = {
     headline: "Support for every step of your business journey.",
     intro: "Explore entrepreneurship training, government schemes and resources to help you take your next step.",
     journeyLink: "Find schemes", applicationLink: "Explore applications",
-    heroCaption: "Entrepreneurship, opportunity and inclusion",
     servicesEyebrow: "Services and information", servicesTitle: "How can we help you?",
     servicesIntro: "Find the right information and take the next step in your entrepreneurship journey.",
     services: [
@@ -48,7 +47,6 @@ const homeCopy = {
     headline: "உங்கள் தொழில் பயணத்தின் ஒவ்வொரு படிக்கும் துணை.",
     intro: "உங்கள் அடுத்த படிக்கு உதவும் தொழில்முனைவோர் பயிற்சி, அரசுத் திட்டங்கள் மற்றும் வளங்களை ஆராயுங்கள்.",
     journeyLink: "திட்டங்களைக் கண்டறியுங்கள்", applicationLink: "விண்ணப்பங்களைப் பார்க்க",
-    heroCaption: "தொழில்முனைவு, வாய்ப்பு மற்றும் உள்ளடக்கம்",
     servicesEyebrow: "சேவைகளும் தகவல்களும்", servicesTitle: "உங்களுக்கு எவ்வாறு உதவலாம்?",
     servicesIntro: "உங்களுக்குத் தேவையான தகவலைக் கண்டறிந்து தொழில்முனைவின் அடுத்த படியை எடுங்கள்.",
     services: [
@@ -106,6 +104,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     ["about", "eligibility", "benefits", "training-structure", "resources", "apply"].includes(page.slug));
 
   return <main id="main" className="landing-main">
+    <LandingBanners locale={locale} />
     <section className="landing-hero" aria-labelledby="home-title">
       <div className="landing-hero-copy">
         <p className="landing-kicker"><span aria-hidden="true" />{copy.label}</p>
@@ -116,7 +115,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Link className="landing-button landing-button-text" href={"/" + locale + "/account"}>{copy.applicationLink}<ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
       </div>
-      <div className="landing-hero-visual"><LandingBanners locale={locale} /><p>{copy.heroCaption}</p></div>
     </section>
 
     <div className="landing-status" role="status"><span className="landing-status-mark" aria-hidden="true" /><strong>{copy.statusLabel}</strong><span>{text.availability}</span></div>

@@ -1,7 +1,6 @@
 .landing-banners {
-  overflow: hidden;
-  border: 1px solid #d5dce7;
-  background: #fff;
+  width: 100%;
+  background: #0b2d50;
 }
 
 .landing-banners__image {
@@ -18,9 +17,10 @@
 .landing-banners__controls {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem;
-  background: #f5f7fa;
+  padding: 0.75rem 5vw;
+  background: #0b2d50;
 }
 
 .landing-banners__controls button {
@@ -29,9 +29,9 @@
   gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0.55rem 0.8rem;
-  border: 1px solid #c5d0df;
-  background: #fff;
-  color: #17345e;
+  border: 1px solid #9eb3c9;
+  background: transparent;
+  color: #fff;
   font: inherit;
   font-size: 0.875rem;
   font-weight: 700;
@@ -39,13 +39,13 @@
 }
 
 .landing-banners__controls button[aria-pressed="true"] {
-  border-color: #0b2d60;
-  background: #0b2d60;
-  color: #fff;
+  border-color: #fff;
+  background: #fff;
+  color: #0b2d50;
 }
 
 .landing-banners__controls button:focus-visible {
-  outline: 3px solid #b57a05;
+  outline: 3px solid #f3bd4f;
   outline-offset: 2px;
 }
 
