@@ -16263,6 +16263,50 @@
         }
       }
     },
+    "/api/v1/public/organizations/{org}/knowledge/scheme-example": {
+      "get": {
+        "tags": [
+          "knowledge-public"
+        ],
+        "summary": "Scheme Example",
+        "description": "Run an illustrative, non-published PDF example through the real matcher.",
+        "operationId": "scheme_example_api_v1_public_organizations__org__knowledge_scheme_example_get",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Org"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchemeExampleResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/public/organizations/{org}/knowledge/{item_id}": {
       "get": {
         "tags": [
@@ -38822,6 +38866,32 @@
           "body"
         ],
         "title": "SaveSection"
+      },
+      "SchemeExampleResult": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "potential_match",
+              "more_information_needed",
+              "not_matched"
+            ],
+            "title": "Status"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/SchemeMatchReason"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "reasons"
+        ],
+        "title": "SchemeExampleResult"
       },
       "SchemeFinderInput": {
         "properties": {

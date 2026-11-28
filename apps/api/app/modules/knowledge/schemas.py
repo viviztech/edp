@@ -281,6 +281,11 @@ class SchemeMatchReason(BaseModel):
     expected: str
 
 
+class SchemeExampleResult(BaseModel):
+    status: Literal["potential_match", "more_information_needed", "not_matched"]
+    reasons: list[SchemeMatchReason]
+
+
 class SchemeMatch(BaseModel):
     item: KnowledgeView
     status: Literal["potential_match", "more_information_needed", "not_matched"]

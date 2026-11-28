@@ -4046,6 +4046,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/organizations/{org}/knowledge/scheme-example": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Scheme Example
+         * @description Run an illustrative, non-published PDF example through the real matcher.
+         */
+        get: operations["scheme_example_api_v1_public_organizations__org__knowledge_scheme_example_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/organizations/{org}/knowledge/{item_id}": {
         parameters: {
             query?: never;
@@ -12410,6 +12430,16 @@ export interface components {
             section_code: "executive_summary" | "problem" | "solution" | "product_service" | "customer_segments" | "market" | "competition" | "value_proposition" | "business_model" | "pricing" | "sales_marketing" | "operations" | "team" | "investment" | "revenue_assumptions" | "expense_assumptions" | "break_even_inputs" | "funding_requirement" | "risks" | "milestones";
             /** Body */
             body: string;
+        };
+        /** SchemeExampleResult */
+        SchemeExampleResult: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "potential_match" | "more_information_needed" | "not_matched";
+            /** Reasons */
+            reasons: components["schemas"]["SchemeMatchReason"][];
         };
         /** SchemeFinderInput */
         SchemeFinderInput: {
@@ -23447,6 +23477,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SchemeFinderResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    scheme_example_api_v1_public_organizations__org__knowledge_scheme_example_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchemeExampleResult"];
                 };
             };
             /** @description Validation Error */

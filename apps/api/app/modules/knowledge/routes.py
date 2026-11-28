@@ -23,8 +23,10 @@ from app.modules.knowledge.schemas import (
     KnowledgeMine,
     KnowledgeSavedView,
     KnowledgeView,
+    SchemeExampleResult,
     SchemeFinderInput,
     SchemeFinderResult,
+    SchemeRules,
 )
 from app.modules.knowledge.scheme_assistant import AssistantRequest, AssistantResult
 
@@ -56,6 +58,22 @@ def public_list(org: UUID, db: DB, filters: Filters) -> KnowledgeList:
 @public_router.post("/find-schemes", response_model=SchemeFinderResult)
 def find_schemes(org: UUID, data: SchemeFinderInput, db: DB) -> SchemeFinderResult:
     return service.find_schemes(db, org, data)
+
+
+@public_router.get("/scheme-example", response_model=SchemeExampleResult)
+def scheme_example(org: UUID) -> SchemeExampleResult:
+    """Run an illustrative, non-published PDF example through the real matcher."""
+    rules = SchemeRules(
+        government_level="state",
+        states=["Tamil Nadu"],
+        min_age=18,
+        max_age=55,
+        max_annual_family_income=300000,
+        criteria_complete=False,
+    )
+    answers = SchemeFinderInput(state="Tamil Nadu", age=30, annual_family_income=200000)
+    status, reasons = service.match_scheme(rules, answers)
+    return SchemeExampleResult(status=status, reasons=reasons)
 
 
 @public_router.get("/{item_id}", response_model=KnowledgeView)

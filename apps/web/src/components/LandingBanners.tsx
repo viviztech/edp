@@ -11,12 +11,12 @@ const copy = {
     show: "Show banner",
     banners: [
       {
-        name: "Entrepreneurs Hub",
-        alt: "Social Justice Entrepreneurs Hub launch banner with entrepreneurs and a city backdrop.",
+        name: "Entrepreneurship workshop",
+        alt: "Social Justice Entrepreneurs Hub training workshop banner featuring entrepreneurs. The banner states an application deadline of 31 December 2026.",
       },
       {
-        name: "Social justice initiatives",
-        alt: "Tamil banner announcing the 2026 launch of social justice initiatives, with illustrations of people and programme activities.",
+        name: "Entrepreneurs at work",
+        alt: "Social Justice Entrepreneurs Hub training workshop banner featuring entrepreneurs at work. The banner states an application deadline of 31 December 2026.",
       },
     ],
   },
@@ -25,18 +25,18 @@ const copy = {
     show: "படத்தைக் காண்க",
     banners: [
       {
-        name: "தொழில்முனைவோர் மையம்",
-        alt: "தொழில்முனைவோர் மற்றும் நகரப் பின்னணியுடன் சமூக நீதி தொழில்முனைவோர் மையத் தொடக்க விழா பதாகை.",
+        name: "தொழில்முனைவோர் பயிற்சிப் பட்டறை",
+        alt: "தொழில்முனைவோர் இடம்பெற்ற சமூகநீதி தொழில்முனைவோர் மையப் பயிற்சிப் பட்டறை பதாகை. விண்ணப்பிக்கக் கடைசி நாள் 31.12.2026 எனக் குறிப்பிடப்பட்டுள்ளது.",
       },
       {
-        name: "சமூகநீதி முன்னெடுப்புகள்",
-        alt: "மக்கள் மற்றும் திட்டச் செயல்பாடுகளின் ஓவியங்களுடன் 2026 சமூகநீதி முன்னெடுப்புகளின் தொடக்க விழா பதாகை.",
+        name: "தொழிலில் தொழில்முனைவோர்",
+        alt: "பல்வேறு தொழில்களில் ஈடுபடும் தொழில்முனைவோர் இடம்பெற்ற சமூகநீதி தொழில்முனைவோர் மையப் பயிற்சிப் பட்டறை பதாகை. விண்ணப்பிக்கக் கடைசி நாள் 31.12.2026 எனக் குறிப்பிடப்பட்டுள்ளது.",
       },
     ],
   },
 } as const;
 
-const images = ["/csje-2.jpeg", "/csje-1.jpeg"] as const;
+const images = ["/banner-1.jpeg", "/banner-2.jpeg"] as const;
 
 export function LandingBanners({ locale }: { locale: Locale }) {
   const [active, setActive] = useState(0);
@@ -50,8 +50,8 @@ export function LandingBanners({ locale }: { locale: Locale }) {
           src={images[active]}
           alt={banner.alt}
           width={1600}
-          height={893}
-          sizes="(max-width: 1200px) 100vw, 1200px"
+          height={672}
+          sizes="(max-width: 900px) 90vw, (max-width: 1458px) 50vw, 735px"
           preload={active === 0}
         />
       </div>

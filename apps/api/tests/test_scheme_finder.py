@@ -1,8 +1,10 @@
 from decimal import Decimal
+from uuid import uuid4
 
 import pytest
 from pydantic import ValidationError
 
+from app.modules.knowledge.routes import scheme_example
 from app.modules.knowledge.schemas import SchemeFinderInput, SchemeRules
 from app.modules.knowledge.service import match_scheme
 
@@ -50,3 +52,15 @@ def test_validate_invalid_rules_and_answers():
         SchemeFinderInput(annual_family_income=-1)
     with pytest.raises(ValidationError):
         SchemeFinderInput(state="x" * 121)
+
+
+def test_charter_demo_uses_matcher_and_keeps_unchecked_criteria_unknown():
+    result = scheme_example(uuid4())
+    assert result.status == "more_information_needed"
+    reasons = {reason.field: reason.outcome for reason in result.reasons}
+    assert reasons == {
+        "state": "matched",
+        "age": "matched",
+        "annual_family_income": "matched",
+        "additional_eligibility": "unknown",
+    }

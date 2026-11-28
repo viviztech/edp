@@ -7,6 +7,15 @@ html[lang="ta"] .resources-public .program-heading h1 { font-family: Arial, sans
 .resources-public .program-heading p:last-child { max-width: 42rem; margin: 1rem 0 0; color: #4c5d71; font-size: 1.05rem; }
 .resources-public .program-panel { padding: clamp(1.2rem, 2.5vw, 2rem); border: 1px solid #d1dce8; border-radius: 0; box-shadow: none; }
 .resources-public .scheme-finder { border-top: 4px solid #19588f; }
+.resources-public .scheme-example { margin: 0 0 1.5rem; padding: clamp(1.2rem, 2.5vw, 2rem); border: 1px solid #d1dce8; border-left: 4px solid #c49738; background: #fff; }
+.resources-public .scheme-example h2, .resources-public .scheme-example h3 { color: #102e50; margin: 0 0 .6rem; }
+.resources-public .scheme-example > p { max-width: 70rem; color: #4c5d71; }
+.resources-public .scheme-example .scheme-example-label { color: #805b12; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; font-weight: 800; }
+.resources-public .scheme-example-result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem; margin-top: 1.5rem; }
+.resources-public .scheme-example-result > div { padding: 1.25rem; background: #f1f5f9; min-width: 0; }
+.resources-public .scheme-example-status { display: inline-block; padding: .3rem .6rem; background: #fff0cd; color: #674600; font-weight: 700; }
+.resources-public .scheme-example-review { padding: .8rem; border-left: 3px solid #c49738; background: #fff; }
+.resources-public .scheme-example-source { font-size: .9rem; color: #4c5d71; }
 .resources-public .scheme-finder > h2 { margin-bottom: .5rem; color: #102e50; font: 700 clamp(1.6rem, 2.2vw, 2.1rem)/1.25 Georgia, serif; }
 html[lang="ta"] .resources-public .scheme-finder > h2 { font-family: Arial, sans-serif; line-height: 1.4; }
 .resources-public .scheme-finder > p { max-width: 65rem; color: #4c5d71; }
@@ -21,6 +30,7 @@ html[lang="ta"] .resources-public .scheme-finder > h2 { font-family: Arial, sans
 .resources-public > section[aria-label] > .program-panel { margin: 0; }
 .resources-public > p { color: #4c5d71; }
 @media (max-width: 700px) {
+  .resources-public .scheme-example-result { grid-template-columns: 1fr; }
   .resources-public .program-grid, .resources-public > section[aria-label] { grid-template-columns: 1fr; }
   .resources-public .scheme-finder > section:first-of-type { padding: 1rem; }
 }
