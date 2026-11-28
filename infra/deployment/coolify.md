@@ -29,7 +29,8 @@ The stock staging runbook remains the authoritative production-like contract: th
 source-building stack does not establish immutable image provenance, encrypted
 database/Redis transport, backup policy, or the runbook's full acceptance evidence.
 
-The Compose file is `infra/deployment/coolify.compose.yml`, with build paths relative
-to that file. Verify that the installed Coolify version supports these build contexts,
+In Coolify set Base Directory to `/infra/deployment` and Docker Compose Location to
+`/coolify.compose.yml`, so the build paths resolve from the Compose directory.
+Verify that the installed Coolify version supports these build contexts,
 long-form dependency conditions, one-shot migration/grant services, and routing
 the selected service. Never print rendered Compose configuration containing secrets.
