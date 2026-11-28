@@ -67,7 +67,8 @@ services:
       dockerfile: infra/docker/coolify-postgres.Dockerfile
     environment:
       PGPASSWORD: ${POSTGRES_PASSWORD:?Required}
-    command: ["psql", "-h", "postgres", "-U", "edp_admin", "-d", "edp", "-v", "database=edp", "-v", "migration_role=edp_migrator", "-v", "api_role=edp_api", "-v", "worker_role=edp_worker", "-f", "/opt/edp/database-roles.sql"]
+      PUBLIC_ORGANIZATION_ID: ${PUBLIC_ORGANIZATION_ID:?Set a fresh staging organization UUID}
+    command: ["psql", "-h", "postgres", "-U", "edp_admin", "-d", "edp", "-v", "ON_ERROR_STOP=1", "-v", "database=edp", "-v", "migration_role=edp_migrator", "-v", "api_role=edp_api", "-v", "worker_role=edp_worker", "-f", "/opt/edp/database-roles.sql", "-f", "/opt/edp/coolify-init-organization.sql"]
     depends_on:
       migrate: {condition: service_completed_successfully}
     restart: "no"
@@ -122,7 +123,7 @@ services:
       WEB_ORIGIN: ${WEB_ORIGIN:?Set the exact HTTPS staging origin}
       BFF_KEY: ${BFF_KEY:?Required}
       COOKIE_SECURE: "true"
-      PUBLIC_ORGANIZATION_ID: ${PUBLIC_ORGANIZATION_ID:-}
+      PUBLIC_ORGANIZATION_ID: ${PUBLIC_ORGANIZATION_ID:?Set a fresh staging organization UUID}
     expose: ["3000"]
     tmpfs:
       - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777

@@ -15,8 +15,11 @@ Set these values in Coolify's secret/environment settings before deployment:
   passwords. Database role passwords are initialized only on a **new** database
   volume; changing these values later does not rotate existing database roles.
 * `BFF_KEY`: a freshly generated server-only random value, at least 32 characters.
-* Optionally `PUBLIC_ORGANIZATION_ID` for a separately created staging organization.
-  An empty database contains no organization, scheme records, or admin accounts.
+* `PUBLIC_ORGANIZATION_ID`: a freshly generated canonical UUID for the synthetic
+  staging organization. After migrations the stack creates that organization if
+  its ID is absent, without modifying any existing organization. Changing the ID
+  creates another organization; it does not migrate data between organizations.
+  A fresh database contains no scheme records or admin accounts.
 * Optionally `SCHEME_AI_ENABLED=true`, `SCHEME_AI_OPENAI_MODEL`, and
   `SCHEME_AI_OPENAI_API_KEY`, configured directly as staging secrets after the
   organization and access are set up. Do not commit or expose the API key.
@@ -25,6 +28,11 @@ The stack deliberately keeps outbound email, contact enquiries and file uploads
 disabled. Staging authentication delivery requires an approved SMTP configuration;
 the development delivery backend is intentionally unavailable in staging. Creating
 an admin, importing scheme data and enabling email require separate configuration.
+The trusted `bootstrap-admin` CLI command creates a separate organization for the
+new administrator; an operator must use its audited `grant-role` command with the
+configured `PUBLIC_ORGANIZATION_ID` to give that administrator access to the
+synthetic staging organization. Keep administrator credentials out of deployment
+logs and use the documented interactive password prompt.
 The stock staging runbook remains the authoritative production-like contract: this
 source-building stack does not establish immutable image provenance, encrypted
 database/Redis transport, backup policy, or the runbook's full acceptance evidence.
