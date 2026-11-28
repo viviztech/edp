@@ -1,0 +1,140 @@
+# Separate synthetic staging stack. Only the web service should be routed by
+# Coolify's HTTPS proxy; no database, Redis, or API port is published to the host.
+x-api-build: &api-build
+  context: ../..
+  dockerfile: infra/docker/api.Dockerfile
+x-api-env: &api-env
+  APP_ENV: staging
+  BFF_KEY: ${BFF_KEY:?Set a fresh server-only BFF key}
+  REDIS_URL: redis://redis:6379/0
+  AUTH_DELIVERY_BACKEND: development
+  AUTH_SMTP_ENABLED: "false"
+  FILES_ENABLED: "false"
+  FILES_MAINTENANCE_ENABLED: "false"
+  CONTACT_ENQUIRIES_ENABLED: "false"
+  AUTH_CANONICAL_ORIGIN: ${WEB_ORIGIN:?Set the exact HTTPS staging origin}
+x-app-security: &app-security
+  read_only: true
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+
+services:
+  postgres:
+    build:
+      context: ../..
+      dockerfile: infra/docker/coolify-postgres.Dockerfile
+    environment:
+      POSTGRES_USER: edp_admin
+      POSTGRES_DB: edp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a fresh database administrator password}
+      MIGRATION_DB_PASSWORD: ${MIGRATION_DB_PASSWORD:?Set a fresh migration password}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?Set a fresh API password}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?Set a fresh worker password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    <<: *app-security
+    build: *api-build
+    environment:
+      <<: *api-env
+      DATABASE_URL: postgresql+psycopg://edp_migrator:${MIGRATION_DB_PASSWORD:?Required}@postgres:5432/edp
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+  grants:
+    build:
+      context: ../..
+      dockerfile: infra/docker/coolify-postgres.Dockerfile
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Required}
+    command: ["psql", "-h", "postgres", "-U", "edp_admin", "-d", "edp", "-v", "database=edp", "-v", "migration_role=edp_migrator", "-v", "api_role=edp_api", "-v", "worker_role=edp_worker", "-f", "/opt/edp/database-roles.sql"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    restart: "no"
+  api:
+    <<: *app-security
+    build: *api-build
+    environment:
+      <<: *api-env
+      DATABASE_URL: postgresql+psycopg://edp_api:${API_DB_PASSWORD:?Required}@postgres:5432/edp
+      CORS_ORIGINS: '["${WEB_ORIGIN:?Required}"]'
+      SCHEME_AI_ENABLED: ${SCHEME_AI_ENABLED:-false}
+      SCHEME_AI_OPENAI_API_KEY: ${SCHEME_AI_OPENAI_API_KEY:-}
+      SCHEME_AI_OPENAI_MODEL: ${SCHEME_AI_OPENAI_MODEL:-}
+    depends_on:
+      grants: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 10
+    restart: unless-stopped
+  worker:
+    <<: *app-security
+    build: *api-build
+    environment:
+      <<: *api-env
+      DATABASE_URL: postgresql+psycopg://edp_worker:${WORKER_DB_PASSWORD:?Required}@postgres:5432/edp
+    command: ["celery", "-A", "app.workers.celery_app:celery_app", "worker", "--loglevel=WARNING", "--concurrency=2", "--max-tasks-per-child=100"]
+    depends_on:
+      grants: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+  beat:
+    <<: *app-security
+    build: *api-build
+    environment:
+      <<: *api-env
+      DATABASE_URL: postgresql+psycopg://edp_worker:${WORKER_DB_PASSWORD:?Required}@postgres:5432/edp
+    command: ["celery", "-A", "app.workers.celery_app:celery_app", "beat", "--loglevel=WARNING", "--schedule=/tmp/edp-beat"]
+    depends_on:
+      grants: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+  web:
+    <<: *app-security
+    build:
+      context: ../..
+      dockerfile: infra/docker/web.Dockerfile
+    environment:
+      API_INTERNAL_URL: http://api:8000
+      WEB_ORIGIN: ${WEB_ORIGIN:?Set the exact HTTPS staging origin}
+      BFF_KEY: ${BFF_KEY:?Required}
+      COOKIE_SECURE: "true"
+      PUBLIC_ORGANIZATION_ID: ${PUBLIC_ORGANIZATION_ID:-}
+    expose: ["3000"]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+      - /app/.next/cache:rw,noexec,nosuid,nodev,size=64m,uid=1000,gid=1000
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/en').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+volumes:
+  postgres_data:
+  redis_data:
