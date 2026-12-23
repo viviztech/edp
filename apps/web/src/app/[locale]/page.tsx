@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { LandingBanners } from "../../components/LandingBanners";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, BookOpen, ClipboardCheck, Landmark, Search } from "lucide-react";
@@ -81,19 +81,19 @@ export default async function Home({ params }: Props) {
 
   return <main id="main" className="edp-home">
     <section className="edp-hero" aria-labelledby="home-title">
-      <div className="edp-wrap">
+      <LandingBanners locale={locale} />
+      <div className="edp-wrap edp-summary">
         <div className="edp-copy">
           <p className="edp-label">{copy.label}</p>
           <h1 id="home-title">{copy.title} <em>{copy.emphasis}</em></h1>
+        </div>
+        <div>
           <p className="edp-intro">{copy.intro}</p>
           <div className="edp-actions">
             <Link href={base + "/pages/apply"}>{copy.apply}<ArrowRight aria-hidden size={19}/></Link>
             <a href={finder}><Search aria-hidden size={18}/>{copy.find}</a>
           </div>
         </div>
-      </div>
-      <div className="edp-photo">
-        <Image src="/tailoring-workshop.webp" alt={copy.photo} fill preload sizes="(max-width: 760px) 100vw, 54vw" />
       </div>
     </section>
     <section className="edp-wrap edp-services" aria-labelledby="services-title">

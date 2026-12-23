@@ -5,10 +5,10 @@ import { LandingBanners } from "./LandingBanners";
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("landing banners", () => {
-  it("starts with the entrepreneurs banner and switches only when a visitor selects another", () => {
+  it("shows the first workshop banner and supports manual selection", () => {
     render(<LandingBanners locale="en" />);
     expect(screen.getByRole("img").getAttribute("src")).toContain("banner-1.jpeg");
-    expect(screen.getByRole("img").getAttribute("alt")).toContain("31 December 2026");
+    expect(screen.getByRole("img").getAttribute("alt")).not.toContain("2026");
     const first = screen.getByRole("button", { name: "Show banner: Entrepreneurship workshop" });
     const second = screen.getByRole("button", { name: "Show banner: Entrepreneurs at work" });
     expect(first.getAttribute("aria-pressed")).toBe("true");
@@ -41,10 +41,23 @@ describe("landing banners", () => {
     expect(screen.getByRole("button", { name: "Play slideshow" })).toBeTruthy();
   });
 
+  it("wraps with arrows, keyboard and a horizontal swipe", () => {
+    render(<LandingBanners locale="en" />);
+    const back = screen.getByRole("button", { name: "Previous banner" });
+    fireEvent.click(back);
+    expect(screen.getByRole("img").getAttribute("src")).toContain("banner-2.jpeg");
+    fireEvent.keyDown(back, { key: "ArrowRight" });
+    const image = screen.getByRole("img");
+    expect(image.getAttribute("src")).toContain("banner-1.jpeg");
+    fireEvent.touchStart(image, { touches: [{ clientX: 210, clientY: 100 }] });
+    fireEvent.touchEnd(image, { changedTouches: [{ clientX: 60, clientY: 101 }] });
+    expect(screen.getByRole("img").getAttribute("src")).toContain("banner-2.jpeg");
+  });
+
   it("provides Tamil names and image descriptions", () => {
     render(<LandingBanners locale="ta" />);
     expect(screen.getByRole("region", { name: "முன்னெடுப்புகளின் சிறப்பம்சங்கள்" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "படத்தைக் காண்க: தொழிலில் தொழில்முனைவோர்" }));
-    expect(screen.getByRole("img").getAttribute("alt")).toContain("31.12.2026");
+    expect(screen.getByRole("img").getAttribute("alt")).toContain("தொழில்முனைவோர்");
   });
 });

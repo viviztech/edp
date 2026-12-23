@@ -1,55 +1,17 @@
-.landing-banners {
-  width: 100%;
-  background: #0b2d50;
-}
-
-.landing-banners__image {
-  background: #f5f0e6;
-  line-height: 0;
-}
-
-.landing-banners__image img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.landing-banners__controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 5vw;
-  background: #0b2d50;
-}
-
+.landing-banners { width: 100%; background: #0b345d; color: white; }
+/* Both 1600 × 672 originals carry a dated footer below the workshop artwork. */
+.landing-banners__image { overflow: hidden; aspect-ratio: 1600 / 572; touch-action: pan-y pinch-zoom; }
+.landing-banners__track { display: flex; transition: transform .65s ease-in-out; }
+.landing-banners__track img { display: block; width: 100%; height: auto; flex: 0 0 100%; }
+.landing-banners__controls { display: flex; justify-content: center; align-items: center; gap: .25rem; padding: .25rem 0; }
 .landing-banners__controls button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.55rem 0.8rem;
-  border: 1px solid #9eb3c9;
-  background: transparent;
-  color: #fff;
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 700;
-  cursor: pointer;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+  color: white; cursor: pointer; border: none; background: transparent; border-radius: 50%;
 }
-
-.landing-banners__controls button[aria-pressed="true"] {
-  border-color: #fff;
-  background: #fff;
-  color: #0b2d50;
-}
-
-.landing-banners__controls button:focus-visible {
-  outline: 3px solid #f3bd4f;
-  outline-offset: 2px;
-}
-
-.landing-banners__number {
-  font-size: 0.75rem;
-  opacity: 0.8;
+.landing-banners__controls button:hover { background: #ffffff24; }
+.landing-banners__controls button:focus-visible { outline: 2px solid #ffcf71; }
+.landing-banners__controls span { width: 1.75rem; height: .3rem; background: #91abc5; border-radius: 1rem; }
+.landing-banners__controls [aria-pressed=true] span { background: #ffcc67; }
+@media (prefers-reduced-motion: reduce) {
+  .landing-banners__track { transition: none; }
 }
