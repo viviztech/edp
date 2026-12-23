@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { sjehQuestions } from "../../../lib/sjeh-application";
 import ApplicationWorkspace from "./view";
 import Link from "next/link";
 
@@ -198,4 +199,19 @@ describe("saved intake recovery", () => {
     expect(click.defaultPrevented).toBe(true);
     expect(window.confirm).toHaveBeenCalledOnce();
   });
+});
+
+it("shows SJEH choices and restores multiple reasons from a saved draft", async () => {
+  const fields = sjehQuestions.flat().map((field, index) => ({ ...field, id: field.key, position: index + 1 }));
+  vi.stubGlobal("fetch", vi.fn((input: string) => input.endsWith("/cycles") ? response({ items: [cycle] })
+    : response({ ...draft, form: { ...form, fields }, answers: [{ field_id: "sjeh_motivation", value: "Family needs\nExisting skills" }] })));
+  render(<ApplicationWorkspace locale="en" org={form.organization_id} />);
+  const nature = await screen.findByLabelText("Type of business") as HTMLSelectElement;
+  fireEvent.change(nature, { target: { value: "Hybrid" } });
+  expect(nature.value).toBe("Hybrid");
+  const family = screen.getByLabelText("Family needs") as HTMLInputElement;
+  expect(family.checked).toBe(true);
+  fireEvent.click(family);
+  expect(family.checked).toBe(false);
+  expect((screen.getByLabelText("Existing skills") as HTMLInputElement).checked).toBe(true);
 });

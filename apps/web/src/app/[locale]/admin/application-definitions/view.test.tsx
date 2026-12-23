@@ -106,3 +106,17 @@ describe("application definition requirements and recovery", () => {
     expect(creations).toBe(1);
   });
 });
+
+it("prepares the bilingual SJEH template for review without publishing it", async () => {
+  const request = vi.fn<typeof fetch>(() => reply({ items: [] }));
+  vi.stubGlobal("fetch", request);
+  render(<ApplicationDefinitionWorkspace org={documentOrg} locale="en" permissions={permissions} />);
+  const button = await screen.findByRole("button", { name: "Use SJEH template" });
+  await waitFor(() => expect(button.matches(":disabled")).toBe(false));
+  fireEvent.click(button);
+  expect(screen.getByDisplayValue("SJEH application")).toBeTruthy();
+  expect(screen.getByDisplayValue("சாதிப் பெயர்")).toBeTruthy();
+  expect(screen.getByDisplayValue("sjeh_government_aid")).toBeTruthy();
+  expect(screen.getAllByDisplayValue(/^sjeh_/)).toHaveLength(26);
+  expect(request.mock.calls.every(([, init]) => (init?.method ?? "GET") === "GET")).toBe(true);
+});

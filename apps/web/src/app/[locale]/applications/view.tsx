@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { components } from "../../../lib/api-contracts";
 import { applicationMessages } from "../../../lib/application-messages";
+import { sjehChoices } from "../../../lib/sjeh-application";
 import ApplicationHistory from "./history";
 import ApplicationDocuments from "./documents";
 import { applicationDocumentWords } from "../../../lib/application-document-content";
@@ -200,6 +201,28 @@ export default function ApplicationWorkspace({ locale, org, initialCycle }: {
     const value = values[field.id] ?? "";
     const disabled = busy || !editable;
     const update = (next: string) => setValues((current) => ({ ...current, [field.id]: next }));
+    const options = Object.hasOwn(sjehChoices, field.key) ? sjehChoices[field.key] : undefined;
+    if (options && field.field_type === "text") {
+      return <label key={field.id}>{label}{field.required ? " *" : ""}
+        <select disabled={disabled} required={field.required} value={value} onChange={event => update(event.target.value)}>
+          <option value="" />
+          {value && !options.some(([en]) => en === value) && <option value={value}>{value}</option>}
+          {options.map(([en, ta]) => <option key={en} value={en}>{locale === "ta" ? ta : en}</option>)}
+        </select>
+      </label>;
+    }
+    if (options && field.field_type === "textarea" && (!value || value.split("\n").every(r => options.some(pair => pair.includes(r))))) {
+      const reasons = value.split("\n").filter(Boolean);
+      return <fieldset className="application-acknowledgements" key={field.id} disabled={disabled}>
+        <legend>{label}{field.required ? " *" : ""}</legend>
+        {options.map(([en, ta]) => {
+          const checked = reasons.includes(en) || reasons.includes(ta);
+          return <label key={en}><input type="checkbox" checked={checked} onChange={event =>
+            update((event.target.checked ? [...reasons, en] : reasons.filter(r => r !== en && r !== ta)).join("\n"))
+          } /><span>{locale === "ta" ? ta : en}</span></label>;
+        })}
+      </fieldset>;
+    }
     if (field.field_type === "textarea") return <label key={field.id}>{label}{field.required ? " *" : ""}<textarea required={field.required} disabled={disabled} value={value} maxLength={5000} onChange={(event) => update(event.target.value)} /></label>;
     if (field.field_type === "boolean") return <label key={field.id}>{label}{field.required ? " *" : ""}<select required={field.required} disabled={disabled} value={value} onChange={(event) => update(event.target.value)}><option value="" /><option value="true">{t.yes}</option><option value="false">{t.no}</option></select></label>;
     return <label key={field.id}>{label}{field.required ? " *" : ""}<input required={field.required} disabled={disabled} type={field.field_type} value={value} maxLength={field.field_type === "text" ? 5000 : undefined} onChange={(event) => update(event.target.value)} /></label>;

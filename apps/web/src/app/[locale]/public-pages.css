@@ -40,3 +40,10 @@
 .tools-public > ul { max-width: 60rem; padding: 0; list-style: none; }
 .tools-public > ul li { margin: 0 0 1rem; padding: 1.25rem; border: 1px solid #d1dce8; background: #fff; }
 .tools-public > ul h2 { margin-top: 0; }
+
+.sjeh-checklist { margin-block: 1.5rem; padding: 1rem 1.25rem; border: 1px solid #bad5cf; border-radius: .75rem; background: #f4faf8; color: #103454; line-height: 1.7; }
+.sjeh-checklist summary { cursor: pointer; font-weight: 700; color: #00665b; }
+.sjeh-checklist ol { padding-inline-start: 1.6rem; }
+.sjeh-checklist li { border-top: 1px solid #d7e7e2; padding: .6rem .25rem; }
+.sjeh-checklist li::marker { font-weight: 700; color: #00665b; }
+.sjeh-checklist small { display: block; color: #39586a; font-size: .92rem; }

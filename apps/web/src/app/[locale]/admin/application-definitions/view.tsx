@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { components } from "../../../../lib/api-contracts";
 import { applicationAdminMessages } from "../../../../lib/application-admin-messages";
 import { applicationDocumentWords, serializeDocumentRequirements, type DraftDocumentRequirement } from "../../../../lib/application-document-content";
+import { sjehQuestions } from "../../../../lib/sjeh-application";
 import DocumentRequirementsEditor from "./document-requirements";
 
 type Definition = components["schemas"]["DefinitionView"];
@@ -157,6 +158,15 @@ export default function ApplicationDefinitionWorkspace({ org, locale, permission
     setDocuments([]); setStale(false); setLatest(null); setRecoverDraft(false);
     setBaseline(JSON.stringify({ title_en: "", title_ta: "", fields: [newField(1)], acknowledgements: [newAcknowledgement(1), newAcknowledgement(2)], document_requirements: [] }));
   }
+  function beginSjeh() {
+    beginNew();
+    setTitleEn("SJEH application");
+    setTitleTa("சமூகநீதி தொழில்முனைவோர் மையம் – விண்ணப்பம்");
+    setFields(sjehQuestions.flat());
+    setMessage(locale === "en"
+      ? "Review the 22 questions, mark required answers and enter the approved declaration and consent in both languages."
+      : "22 கேள்விகளைச் சரிபார்த்து, கட்டாயப் பதில்களைக் குறிக்கவும். அங்கீகரிக்கப்பட்ட உறுதிமொழியையும் ஒப்புதலையும் இரு மொழிகளிலும் உள்ளிடவும்.");
+  }
   function updateField(index: number, patch: Partial<DraftField>) {
     setFields((current) => current.map((item, position) => position === index ? { ...item, ...patch } : item));
   }
@@ -182,6 +192,9 @@ export default function ApplicationDefinitionWorkspace({ org, locale, permission
       <aside className="definition-versions">
         <div className="definition-section-head"><h2>{text.versions}</h2>
           {canCreate ? <button type="button" disabled={busy || stale || dirty || hasDraft} onClick={beginNew}>{text.newDefinition}</button> : null}
+          {canCreate && <button type="button" disabled={busy || stale || dirty || hasDraft} onClick={beginSjeh}>
+            {locale === "en" ? "Use SJEH template" : "SJEH படிவத்தைப் பயன்படுத்தவும்"}
+          </button>}
         </div>
         {items.length === 0 ? <p>{text.noVersions}</p> : <ol>{items.map((item) =>
           <li key={item.id}><button type="button" disabled={busy || stale || dirty} aria-pressed={selectedId === item.id} onClick={() => edit(item)}>

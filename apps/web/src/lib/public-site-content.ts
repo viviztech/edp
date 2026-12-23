@@ -14,68 +14,68 @@ type PageEntry = { slug: string; group: "program" | "support" | "connect"; en: S
 export const starterPages: readonly PageEntry[] = [
   {
     slug: "about", group: "program",
-    en: { title: "About the program", eyebrow: "Our purpose", intro: "The Entrepreneurship Development Program is a connected path from an early idea to practical business support. It is part of the Center for Social Justice and Equity’s digital platform.", sections: [
-      { heading: "One connected journey", body: "Program discovery, applications, training, mentoring, business planning, and follow-up are designed to work together." },
-      { heading: "Built around people", body: "Public visitors, applicants, participants, alumni, mentors, and program teams each have a place in the experience." },
-      { heading: "A growing platform", body: "Services and information appear as they are approved and published. Check individual pages for current details." },
+    en: { title: "About the program", eyebrow: "Our purpose", intro: "The Social Justice Entrepreneurship Hub (SJEH) helps people start a business or strengthen one they already run.", sections: [
+      { heading: "Who the hub supports", body: "The hub works with aspiring, first-generation and established entrepreneurs, particularly those from Scheduled Caste and Scheduled Tribe communities." },
+      { heading: "Practical business questions", body: "How do you find your first customers, set a budget or respond when sales slow down? Work through these questions with practitioners using your own business as a case study." },
+      { heading: "The training cohort", body: "The hub’s entrepreneurship development training focuses on 50 Scheduled Caste entrepreneurs. Check the cohort criteria before applying." },
     ], next: { label: "Explore eligibility", path: "/pages/eligibility" } },
-    ta: { title: "திட்டம் பற்றி", eyebrow: "எங்கள் நோக்கம்", intro: "தொழில்முனைவோர் மேம்பாட்டுத் திட்டம், ஆரம்ப யோசனையிலிருந்து நடைமுறை தொழில் ஆதரவு வரை இணைக்கும் பாதையாகும். இது சமூக நீதி மற்றும் சமத்துவ மையத்தின் டிஜிட்டல் தளத்தின் ஒரு பகுதியாகும்.", sections: [
-      { heading: "இணைந்த பயணம்", body: "திட்ட அறிமுகம், விண்ணப்பம், பயிற்சி, வழிகாட்டுதல், தொழில் திட்டமிடல், தொடர்ந்த ஆதரவு ஆகியவை ஒன்றுடன் ஒன்று இணைக்கப்படுகின்றன." },
-      { heading: "மக்களை மையமாகக் கொண்டு", body: "பொது பயனர்கள், விண்ணப்பதாரர்கள், பங்கேற்பாளர்கள், முன்னாள் மாணவர்கள், வழிகாட்டிகள், திட்டக் குழுக்கள் ஆகியோருக்கென அனுபவம் வடிவமைக்கப்படுகிறது." },
-      { heading: "வளரும் தளம்", body: "ஒப்புதல் பெற்று வெளியிடப்படும் போது சேவைகளும் தகவல்களும் கிடைக்கும். தற்போதைய விவரங்களுக்கு ஒவ்வொரு பக்கத்தையும் பாருங்கள்." },
+    ta: { title: "திட்டம் பற்றி", eyebrow: "எங்கள் நோக்கம்", intro: "சமூகநீதி தொழில்முனைவோர் மையம் (SJEH) தொழில் தொடங்க விரும்புவோருக்கும் ஏற்கெனவே தொழில் நடத்துவோருக்கும் துணை நிற்கிறது.", sections: [
+      { heading: "யாருக்கான மையம்?", body: "குறிப்பாகப் பட்டியல் மற்றும் பழங்குடியினச் சமூகங்களைச் சேர்ந்த தொடக்கநிலை, முதல் தலைமுறை மற்றும் அனுபவமுள்ள தொழில்முனைவோருக்கு இந்த மையம் உதவுகிறது." },
+      { heading: "நடைமுறைக் கேள்விகள்", body: "வாடிக்கையாளர்களை எப்படிக் கண்டறிவது? வரவு செலவை எப்படித் திட்டமிடுவது? விற்பனை குறைந்தால் என்ன செய்வது? உங்கள் தொழிலை அடிப்படையாகக் கொண்டு வல்லுநர்களுடன் விடை காணுங்கள்." },
+      { heading: "பட்டியலினத் தொழில்முனைவோர் மேம்பாட்டுப் பயிற்சி", body: "இந்தப் பயிற்சி 50 பட்டியலினத் தொழில்முனைவோருக்காக வடிவமைக்கப்பட்டுள்ளது. விண்ணப்பிக்கும் முன் தகுதி விவரங்களைப் பாருங்கள்." },
     ], next: { label: "தகுதியை அறிக", path: "/pages/eligibility" } },
   },
   {
     slug: "eligibility", group: "program",
-    en: { title: "Eligibility", eyebrow: "Before you apply", intro: "Check the intake notice for the program you want to join. Requirements can change from one application cycle to the next.", sections: [
-      { heading: "Review the current criteria", body: "Check the published program notice for who can apply, any required documents, and the application window." },
-      { heading: "Prepare your information", body: "An application may ask about your background, interests, business idea, and supporting documents." },
-      { heading: "Follow your application", body: "After submitting, use your account to see the status and any next steps that apply to you." },
-    ], note: "Specific age, location, education, income, and other eligibility rules have not been published here yet.", next: { label: "How to apply", path: "/pages/apply" } },
-    ta: { title: "தகுதி", eyebrow: "விண்ணப்பிக்கும் முன்", intro: "நீங்கள் சேர விரும்பும் திட்டத்தின் சேர்க்கை அறிவிப்பைப் பார்க்கவும். ஒவ்வொரு விண்ணப்பச் சுற்றிலும் தகுதி நிபந்தனைகள் மாறலாம்.", sections: [
-      { heading: "தற்போதைய நிபந்தனைகள்", body: "யார் விண்ணப்பிக்கலாம், தேவையான ஆவணங்கள், விண்ணப்பக் காலம் ஆகியவற்றை வெளியிடப்பட்ட அறிவிப்பில் சரிபாருங்கள்." },
-      { heading: "தகவல்களைத் தயாரியுங்கள்", body: "உங்கள் பின்னணி, ஆர்வம், தொழில் யோசனை, ஆதார ஆவணங்கள் போன்றவை விண்ணப்பத்தில் கேட்கப்படலாம்." },
-      { heading: "விண்ணப்ப நிலையைப் பாருங்கள்", body: "சமர்ப்பித்த பிறகு உங்கள் கணக்கில் நிலை மற்றும் அடுத்த படிகளைப் பார்க்கலாம்." },
-    ], note: "வயது, இடம், கல்வி, வருமானம் போன்ற குறிப்பிட்ட தகுதி விதிகள் இன்னும் இங்கே வெளியிடப்படவில்லை.", next: { label: "விண்ணப்பிப்பது எப்படி", path: "/pages/apply" } },
+    en: { title: "Eligibility", eyebrow: "Before you apply", intro: "This training cohort is for 50 entrepreneurs from Scheduled Caste communities aged 18–45.", sections: [
+      { heading: "Selection priorities", body: "Priority goes to people already running businesses in Chennai and its suburbs, especially first-generation entrepreneurs." },
+      { heading: "Inclusive participation", body: "Women, men, transgender people and people of all other genders are welcome. The program is designed to include entrepreneurs with disabilities." },
+      { heading: "Weekend commitment", body: "Classes take place on Saturdays and Sundays for a total of 15 days over three months." },
+    ], note: "Location and prior business ownership are selection priorities, not stated as mandatory conditions.", next: { label: "How to apply", path: "/pages/apply" } },
+    ta: { title: "தகுதி", eyebrow: "விண்ணப்பிக்கும் முன்", intro: "இந்தப் பயிற்சி 18–45 வயதுக்குட்பட்ட பட்டியலினச் சமூகத்தைச் சேர்ந்த 50 தொழில்முனைவோருக்கானது.", sections: [
+      { heading: "தேர்வில் முன்னுரிமை", body: "சென்னை மற்றும் அதன் புறநகர்ப் பகுதிகளில் ஏற்கெனவே தொழில் நடத்துவோருக்கு, குறிப்பாக முதல் தலைமுறைத் தொழில்முனைவோருக்கு முன்னுரிமை வழங்கப்படும்." },
+      { heading: "அனைவருக்கும் வாய்ப்பு", body: "பெண்கள், ஆண்கள், திருநர் உள்ளிட்ட அனைத்துப் பாலினத்தவரும் மாற்றுத்திறனாளிகளும் பங்கேற்கும் வகையில் பயிற்சி வடிவமைக்கப்பட்டுள்ளது." },
+      { heading: "வார இறுதி வகுப்புகள்", body: "மூன்று மாதங்களில் சனி மற்றும் ஞாயிற்றுக்கிழமைகளில் மொத்தம் 15 நாட்கள் வகுப்புகள் நடைபெறும்." },
+    ], note: "இருப்பிடமும் ஏற்கெனவே தொழில் நடத்துவதும் முன்னுரிமைக்கான காரணிகள். அவை கட்டாய நிபந்தனைகளாகக் குறிப்பிடப்படவில்லை.", next: { label: "விண்ணப்பிப்பது எப்படி", path: "/pages/apply" } },
   },
   {
     slug: "benefits", group: "program",
-    en: { title: "What the program offers", eyebrow: "Benefits", intro: "The program is designed to make entrepreneurship easier to explore and plan through learning, guidance, and relevant resources.", sections: [
-      { heading: "Practical learning", body: "Training can cover the fundamentals of developing an idea, understanding a market, and planning day-to-day business work." },
-      { heading: "People and guidance", body: "Mentoring and program support are intended to help participants test decisions and keep moving forward." },
-      { heading: "Tools for the next stage", body: "Business planning, public resources, and published opportunity information can support preparation beyond training." },
-    ], note: "Participation, certificates, funding, and other outcomes depend on the applicable program rules; none is guaranteed by this page.", next: { label: "See the training structure", path: "/pages/training-structure" } },
-    ta: { title: "திட்டத்தின் பயன்கள்", eyebrow: "பயன்கள்", intro: "கற்றல், வழிகாட்டுதல், தொடர்புடைய வளங்கள் மூலம் தொழில்முனைவை ஆராயவும் திட்டமிடவும் உதவும் வகையில் திட்டம் வடிவமைக்கப்பட்டுள்ளது.", sections: [
-      { heading: "நடைமுறை கற்றல்", body: "யோசனையை வளர்த்தல், சந்தையைப் புரிந்துகொள்ளுதல், அன்றாட தொழில் பணிகளைத் திட்டமிடுதல் ஆகிய அடிப்படைகள் பயிற்சியில் இடம்பெறலாம்." },
-      { heading: "வழிகாட்டும் மனிதர்கள்", body: "முடிவுகளைச் சோதித்துப் பார்த்து தொடர்ந்து முன்னேற வழிகாட்டுதலும் திட்ட ஆதரவும் உதவ முனைகின்றன." },
-      { heading: "அடுத்த கட்டக் கருவிகள்", body: "தொழில் திட்டமிடல், பொது வளங்கள், வெளியிடப்படும் வாய்ப்புத் தகவல்கள் ஆகியவை பயிற்சிக்குப் பிந்தைய தயாரிப்புக்கு உதவலாம்." },
-    ], note: "பங்கேற்பு, சான்றிதழ், நிதி மற்றும் பிற பலன்கள் தொடர்புடைய திட்ட விதிகளைப் பொறுத்தவை; இந்தப் பக்கம் அவற்றை உறுதி செய்யவில்லை.", next: { label: "பயிற்சி அமைப்பைப் பாருங்கள்", path: "/pages/training-structure" } },
+    en: { title: "What the program offers", eyebrow: "Benefits", intro: "Use your own business to develop a practical business plan and a five-year growth roadmap.", sections: [
+      { heading: "Test your idea", body: "Talk to potential customers, compare competitors and check whether your idea can cover its costs." },
+      { heading: "Explore funding", body: "Learn to compare government schemes, subsidies and bank loans, choose a suitable option and prepare the application documents." },
+      { heading: "Keep learning", body: "The mobile app and digital platform bring together course materials, funding information and access to mentors for three months after training." },
+    ], note: "Training covers how to apply for finance. A lender or government department decides whether to approve it.", next: { label: "See the training structure", path: "/pages/training-structure" } },
+    ta: { title: "திட்டத்தின் பயன்கள்", eyebrow: "பயன்கள்", intro: "உங்கள் தொழிலை அடிப்படையாகக் கொண்டு வணிகத் திட்டத்தையும் ஐந்தாண்டு வளர்ச்சித் திட்டத்தையும் உருவாக்குங்கள்.", sections: [
+      { heading: "யோசனையைச் சோதியுங்கள்", body: "வாடிக்கையாளர்களிடம் பேசுங்கள். போட்டியாளர்களுடன் ஒப்பிட்டு உங்கள் தொழிலின் வருவாய் செலவுகளை ஈடுகட்டுமா என மதிப்பிடுங்கள்." },
+      { heading: "நிதி வாய்ப்புகள்", body: "அரசுத் திட்டங்கள், மானியங்கள், வங்கிக் கடன்களை ஒப்பிட்டுப் பொருத்தமானதைத் தேர்வு செய்யவும் விண்ணப்ப ஆவணங்களைத் தயாரிக்கவும் கற்றுக்கொள்ளுங்கள்." },
+      { heading: "தொடர்ந்து கற்றிடுங்கள்", body: "கைப்பேசிச் செயலி மற்றும் இணையத் தளத்தில் பாடப் பொருட்கள், நிதி வாய்ப்புகள், பயிற்சிக்குப் பிந்தைய மூன்று மாத வழிகாட்டுதல் ஆகியவை கிடைக்கும்." },
+    ], note: "நிதிக்கு விண்ணப்பிக்கும் முறையைப் பயிற்சி விளக்குகிறது. ஒப்புதல் வழங்குவது வங்கி அல்லது சம்பந்தப்பட்ட அரசுத் துறையின் முடிவு.", next: { label: "பயிற்சி அமைப்பைப் பாருங்கள்", path: "/pages/training-structure" } },
   },
   {
     slug: "training-structure", group: "program",
-    en: { title: "Training structure", eyebrow: "How learning works", intro: "Learning is planned as a sequence of courses, sessions, activities, and progress checks connected to the program or batch you join.", sections: [
-      { heading: "Learn in stages", body: "Course modules and lessons can bring together reading, video, documents, and guided activities." },
-      { heading: "Practice and feedback", body: "Assignments, quizzes, and assessments can help you apply what you learn and see where to improve." },
-      { heading: "Track your progress", body: "Attendance, course progress, and certificate eligibility are managed according to the rules of your enrolled program." },
-    ], note: "A detailed curriculum, timetable, center list, and certificate rules will appear when a program publishes them.", next: { label: "Explore mentoring", path: "/pages/mentors" } },
-    ta: { title: "பயிற்சி அமைப்பு", eyebrow: "கற்றல் முறை", intro: "நீங்கள் சேரும் திட்டம் அல்லது குழுவுடன் இணைந்த பாடங்கள், அமர்வுகள், செயல்பாடுகள், முன்னேற்ற மதிப்பீடுகள் என கற்றல் திட்டமிடப்படுகிறது.", sections: [
-      { heading: "கட்டங்களாகக் கற்றல்", body: "பாடத் தொகுதிகளும் பாடங்களும் வாசிப்பு, காணொளி, ஆவணங்கள், வழிநடத்தப்பட்ட செயல்பாடுகள் ஆகியவற்றை இணைக்கலாம்." },
-      { heading: "பயிற்சியும் பின்னூட்டமும்", body: "பணிகள், வினாடி வினாக்கள், மதிப்பீடுகள் ஆகியவை கற்றதைப் பயன்படுத்தவும் மேம்படுத்த வேண்டிய இடத்தை அறியவும் உதவலாம்." },
-      { heading: "முன்னேற்றத்தைப் பாருங்கள்", body: "வருகை, பாட முன்னேற்றம், சான்றிதழுக்கான தகுதி ஆகியவை சேர்ந்த திட்டத்தின் விதிகளின்படி நிர்வகிக்கப்படும்." },
-    ], note: "விரிவான பாடத்திட்டம், கால அட்டவணை, மையப் பட்டியல், சான்றிதழ் விதிகள் ஆகியவை திட்டம் வெளியிடும்போது இங்கே வரும்.", next: { label: "வழிகாட்டுதலை ஆராயுங்கள்", path: "/pages/mentors" } },
+    en: { title: "Training structure", eyebrow: "How learning works", intro: "The 15 training days are spread across Saturdays and Sundays over three months, rather than taught on consecutive days.", sections: [
+      { heading: "Build a business plan", body: "Start with your idea, day-to-day operations and financial management. Learn how to use networks, marketing, branding and technology to reach customers and explore funding." },
+      { heading: "Practise with specialists", body: "Researchers and industry practitioners draw on challenges faced by Scheduled Caste entrepreneurs. Discussions, case studies and exercises cover risk management, leadership, communication and personal development." },
+      { heading: "Plan five years of growth", body: "Test new ideas with customers, assess feasibility and analyse competitors. Use what you learn to set goals for your business over the next five years." },
+    ], note: "You will also practise choosing a government scheme, subsidy or bank loan and preparing the documents to apply.", next: { label: "Explore mentoring", path: "/pages/mentors" } },
+    ta: { title: "பயிற்சி அமைப்பு", eyebrow: "கற்றல் முறை", intro: "தொடர்ச்சியாக 15 நாட்கள் அல்லாமல், மூன்று மாதங்களில் சனி மற்றும் ஞாயிற்றுக்கிழமைகளில் மொத்தம் 15 நாட்கள் பயிற்சி நடைபெறும்.", sections: [
+      { heading: "வணிகத் திட்டம் உருவாக்குதல்", body: "தொழில் யோசனை, தினசரி செயல்பாடுகள், நிதி நிர்வாகம் ஆகியவற்றுடன் தொடங்குங்கள். தொழில் தொடர்புகள், சந்தைப்படுத்தல், பிராண்டிங், தொழில்நுட்பம் மற்றும் நிதி வாய்ப்புகளை அறியுங்கள்." },
+      { heading: "வல்லுநர்களுடன் பயிற்சி", body: "பட்டியலினத் தொழில்முனைவோர் எதிர்கொள்ளும் சவால்களை அடிப்படையாகக் கொண்டு ஆய்வாளர்களும் துறை வல்லுநர்களும் வழிகாட்டுவார்கள். கலந்துரையாடல்கள், நிகழ்வு ஆய்வுகள், பயிற்சிகள் மூலம் இடர் மேலாண்மை, தலைமைத்துவம், தகவல் தொடர்பு மற்றும் ஆளுமை வளர்ச்சியைக் கற்பீர்கள்." },
+      { heading: "ஐந்தாண்டு வளர்ச்சித் திட்டம்", body: "புதிய யோசனைகளை வாடிக்கையாளர்களிடம் சோதித்து, சாத்தியக்கூறுகளையும் போட்டியாளர்களையும் ஆய்வு செய்யுங்கள். அடுத்த ஐந்து ஆண்டுகளுக்கான இலக்குகளைத் திட்டமிடுங்கள்." },
+    ], note: "அரசுத் திட்டம், மானியம் அல்லது வங்கிக் கடனைத் தேர்வு செய்து விண்ணப்ப ஆவணங்களைத் தயாரிக்கவும் பயிற்சி பெறுவீர்கள்.", next: { label: "வழிகாட்டுதலை ஆராயுங்கள்", path: "/pages/mentors" } },
   },
   {
     slug: "mentors", group: "program",
-    en: { title: "Mentoring", eyebrow: "Guidance", intro: "Mentoring is intended to connect participants with relevant guidance as they develop an idea, plan a venture, and work through practical questions.", sections: [
-      { heading: "Ask better questions", body: "A mentor can help you think through assumptions, challenges, and the next decision in your business plan." },
-      { heading: "Keep a record", body: "The platform is designed to keep mentoring sessions, goals, and follow-up actions connected to your progress." },
-      { heading: "Continue learning", body: "Guidance can sit alongside training and post-training business support when the program makes it available." },
-    ], note: "Mentor names, availability, matching rules, and session schedules have not been published yet.", next: { label: "Explore resources", path: "/pages/resources" } },
-    ta: { title: "வழிகாட்டுதல்", eyebrow: "ஆதரவு", intro: "யோசனையை வளர்த்தல், தொழிலைத் திட்டமிடல், நடைமுறை கேள்விகளைச் சமாளித்தல் ஆகியவற்றில் தொடர்புடைய வழிகாட்டுதலைப் பங்கேற்பாளர்களுடன் இணைப்பதே நோக்கம்.", sections: [
-      { heading: "சரியான கேள்விகளைக் கேளுங்கள்", body: "தொழில் திட்டத்தில் உள்ள ஊகங்கள், சவால்கள், அடுத்த முடிவு ஆகியவற்றைப் பற்றி சிந்திக்க வழிகாட்டி உதவலாம்." },
-      { heading: "பதிவை வைத்திருங்கள்", body: "வழிகாட்டல் அமர்வுகள், இலக்குகள், தொடர்ச்சி நடவடிக்கைகள் ஆகியவற்றை உங்கள் முன்னேற்றத்துடன் இணைக்க தளம் வடிவமைக்கப்படுகிறது." },
-      { heading: "தொடர்ந்து கற்றுக் கொள்ளுங்கள்", body: "திட்டம் வழங்கும் போது பயிற்சியுடனும் பயிற்சிக்குப் பிந்தைய தொழில் ஆதரவுடனும் வழிகாட்டுதல் இணைந்து செயல்படலாம்." },
-    ], note: "வழிகாட்டிகளின் பெயர்கள், கிடைக்கும் நேரம், இணைக்கும் விதிகள், அமர்வு அட்டவணைகள் இன்னும் வெளியிடப்படவில்லை.", next: { label: "வளங்களை ஆராயுங்கள்", path: "/pages/resources" } },
+    en: { title: "Mentoring", eyebrow: "Guidance", intro: "For three months after training, you can contact mentors through the mobile app and digital platform.", sections: [
+      { heading: "Bring a specific challenge", body: "Describe a problem you face, such as rising costs, finding customers or choosing a funding option." },
+      { heading: "Discuss the next step", body: "Compare possible responses with a mentor and decide what to try in your business." },
+      { heading: "Track progress", body: "Compare results with your business plan and update your five-year growth roadmap." },
+    ], next: { label: "Explore resources", path: "/pages/resources" } },
+    ta: { title: "வழிகாட்டுதல்", eyebrow: "ஆதரவு", intro: "பயிற்சி முடிந்த பிறகு மேலும் மூன்று மாதங்களுக்கு கைப்பேசிச் செயலி மற்றும் இணையத் தளம் வழியாக வழிகாட்டிகளை அணுகலாம்.", sections: [
+      { heading: "சவாலை விளக்குங்கள்", body: "செலவு அதிகரிப்பு, வாடிக்கையாளர்களைக் கண்டறிதல் அல்லது நிதி வாய்ப்பைத் தேர்வு செய்தல் போன்ற ஒரு சிக்கலை விவரியுங்கள்." },
+      { heading: "அடுத்த செயலைத் தேர்வு செய்யுங்கள்", body: "வழிகாட்டியுடன் தீர்வுகளை ஒப்பிட்டு உங்கள் தொழிலில் எதை முயற்சிப்பது என்று முடிவு செய்யுங்கள்." },
+      { heading: "முன்னேற்றத்தைக் கண்காணியுங்கள்", body: "முடிவுகளை வணிகத் திட்டத்துடன் ஒப்பிட்டு, ஐந்தாண்டு வளர்ச்சித் திட்டத்தைப் புதுப்பியுங்கள்." },
+    ], next: { label: "வளங்களை ஆராயுங்கள்", path: "/pages/resources" } },
   },
   {
     slug: "success-stories", group: "support",
@@ -142,16 +142,16 @@ export const starterPages: readonly PageEntry[] = [
   },
   {
     slug: "apply", group: "connect",
-    en: { title: "How to apply", eyebrow: "Take the next step", intro: "When applications open for a program, your account is the place to start, save, submit, and follow your application.", sections: [
-      { heading: "1. Check the program", body: "Read the current eligibility rules, application dates, and document requirements before you begin." },
-      { heading: "2. Complete your application", body: "Provide the requested personal information and describe your entrepreneurship interest or business idea. Save a draft if you need more time." },
-      { heading: "3. Follow the process", body: "After submission, use your account to track review, selection, and any communication about next steps." },
-    ], note: "Application windows and program-specific rules are published by the program team. An account alone does not mean an application is open.", next: { label: "Open your account", path: "/account" } },
-    ta: { title: "விண்ணப்பிப்பது எப்படி", eyebrow: "அடுத்த படி", intro: "திட்டத்திற்கான விண்ணப்பங்கள் திறக்கும்போது, உங்கள் கணக்கில் விண்ணப்பத்தைத் தொடங்கவும் சேமிக்கவும் சமர்ப்பிக்கவும் அதன் நிலையைப் பார்க்கவும் முடியும்.", sections: [
-      { heading: "1. திட்டத்தைச் சரிபாருங்கள்", body: "தொடங்குவதற்கு முன் தற்போதைய தகுதி விதிகள், விண்ணப்ப தேதிகள், ஆவணத் தேவைகளைப் படியுங்கள்." },
-      { heading: "2. விண்ணப்பத்தை முடிக்குங்கள்", body: "கேட்கப்படும் தனிப்பட்ட தகவல்களை அளித்து தொழில்முனைவு ஆர்வம் அல்லது தொழில் யோசனையை விவரியுங்கள். மேலும் நேரம் தேவைப்பட்டால் வரைவாகச் சேமியுங்கள்." },
-      { heading: "3. நிலையைப் பாருங்கள்", body: "சமர்ப்பித்த பிறகு மதிப்பாய்வு, தேர்வு, அடுத்த படிகள் குறித்த தகவல்களை உங்கள் கணக்கில் பாருங்கள்." },
-    ], note: "விண்ணப்பக் காலங்களையும் திட்ட விதிகளையும் திட்டக் குழு வெளியிடும். கணக்கு இருப்பதால் மட்டும் விண்ணப்பம் திறந்துள்ளது என்று பொருளல்ல.", next: { label: "உங்கள் கணக்கைத் திறக்கவும்", path: "/account" } },
+    en: { title: "How to apply", eyebrow: "Take the next step", intro: "Review the 22 SJEH application questions below. When an intake is open, sign in to complete and submit your application.", sections: [
+      { heading: "Gather personal and business details", body: "Prepare your education and occupation details, contact numbers, business address, year established and list of products or services." },
+      { heading: "Check your figures", body: "Have separate figures for total investment, annual revenue and annual costs. Note your business stage, experience, skills training and any government financial assistance." },
+      { heading: "Review and submit", body: "Choose the open intake in your account. Save a draft if needed, review your answers and acknowledgements, then submit and track your status." },
+    ], note: "This preview does not collect answers or confirm that applications are open. Enter personal information only in your signed-in application.", next: { label: "Open your account", path: "/account" } },
+    ta: { title: "விண்ணப்பிப்பது எப்படி", eyebrow: "அடுத்த படி", intro: "சமூகநீதி தொழில்முனைவோர் மையத்தின் 22 விண்ணப்பக் கேள்விகளையும் கீழே பார்க்கலாம். சேர்க்கை தொடங்கியதும் உள்நுழைந்து விண்ணப்பத்தைப் பூர்த்தி செய்து சமர்ப்பியுங்கள்.", sections: [
+      { heading: "தனிப்பட்ட மற்றும் தொழில் விவரங்கள்", body: "கல்வி, பணி, தொடர்பு எண்கள், நிறுவன முகவரி, தொடங்கிய ஆண்டு, தயாரிப்புகள் அல்லது சேவைகளின் பட்டியல் ஆகியவற்றைத் தயாரியுங்கள்." },
+      { heading: "நிதி விவரங்களைச் சரிபாருங்கள்", body: "மொத்த முதலீடு, ஆண்டு வருவாய், ஆண்டுச் செலவு ஆகியவற்றைத் தனித்தனியாகக் கணக்கிடுங்கள். தொழிலின் நிலை, அனுபவம், திறன் பயிற்சி மற்றும் பெற்ற அரசு நிதியுதவியைக் குறித்துக்கொள்ளுங்கள்." },
+      { heading: "சரிபார்த்துச் சமர்ப்பியுங்கள்", body: "உங்கள் கணக்கில் திறந்திருக்கும் சேர்க்கையைத் தேர்வு செய்யுங்கள். தேவைப்பட்டால் வரைவாகச் சேமியுங்கள். பதில்களையும் ஒப்புதல்களையும் சரிபார்த்துச் சமர்ப்பித்து நிலையைப் பாருங்கள்." },
+    ], note: "இந்த முன்னோட்டம் பதில்களைச் சேகரிப்பதில்லை. சேர்க்கை தொடங்கியதாகவும் பொருளல்ல. உள்நுழைந்த பிறகே விண்ணப்பத்தில் தனிப்பட்ட விவரங்களை உள்ளிடுங்கள்.", next: { label: "உங்கள் கணக்கைத் திறக்கவும்", path: "/account" } },
   },
 ] as const;
 

@@ -9,9 +9,9 @@ import "./home.css";
 
 const content = {
   en: {
-    label: "Entrepreneurship Development Program",
+    label: "Social Justice Entrepreneurship Hub (SJEH)",
     title: "Start a business.", emphasis: "Build it to last.",
-    intro: "Turn your idea into a business plan with practical training, one-to-one mentoring and guidance on government schemes in Tamil Nadu.",
+    intro: "Weekend training for 50 Scheduled Caste entrepreneurs aged 18–45 spans 15 days over three months. Build a five-year plan and get mentor support for three more months.",
     apply: "How to apply", find: "Find schemes",
     photo: "A tailor at her sewing machine in a garment workshop",
     heading: "How can we help you?", all: "All resources",
@@ -23,7 +23,7 @@ const content = {
     journey: "From idea to enterprise", stepsLabel: "Your program journey",
     steps: [
       ["Check eligibility", "Read the intake notice for dates, entry requirements and the documents you’ll need.", "Eligibility"],
-      ["Prepare your application", "Describe your business idea, save a draft and review your details before submitting.", "Application guide"],
+      ["Prepare your application", "Preview the 22 questions and gather your investment, annual revenue and cost figures.", "Application guide"],
       ["Learn with a mentor", "Once enrolled, follow your training schedule, complete assignments and discuss your goals.", "Training structure"],
       ["Plan your next move", "Work through costs, customers and funding needs. Ask your mentor to review your plan.", "Mentoring"],
     ],
@@ -31,9 +31,9 @@ const content = {
     questions: "Frequently asked questions",
   },
   ta: {
-    label: "தொழில்முனைவோர் மேம்பாட்டுத் திட்டம்",
+    label: "சமூகநீதி தொழில்முனைவோர் மையம் (SJEH)",
     title: "தொழில் தொடங்குங்கள்.", emphasis: "நிலைத்து வளருங்கள்.",
-    intro: "செய்முறைப் பயிற்சி, தனிப்பட்ட வழிகாட்டுதல் மற்றும் தமிழ்நாட்டில் கிடைக்கும் அரசுத் திட்டங்கள் பற்றிய தகவலுடன் உங்கள் யோசனையைத் தொழில் திட்டமாக மாற்றுங்கள்.",
+    intro: "18–45 வயதுள்ள 50 பட்டியலினத் தொழில்முனைவோருக்கு மூன்று மாதங்களில் 15 நாட்கள் வார இறுதிப் பயிற்சி. ஐந்தாண்டு வளர்ச்சித் திட்டம் உருவாக்கி, மேலும் மூன்று மாதங்கள் வழிகாட்டுதல் பெறுங்கள்.",
     apply: "விண்ணப்பிப்பது எப்படி?", find: "திட்டங்களைத் தேடுங்கள்",
     photo: "தையல் பட்டறையில் இயந்திரத்துடன் பணிபுரியும் பெண் தொழில்முனைவோர்",
     heading: "உங்களுக்கு என்ன உதவி தேவை?", all: "அனைத்து வளங்களும்",
@@ -45,7 +45,7 @@ const content = {
     journey: "யோசனையிலிருந்து தொழில் வரை", stepsLabel: "உங்கள் பயணம்",
     steps: [
       ["தகுதியைச் சரிபாருங்கள்", "தேதிகள், தகுதி விதிகள் மற்றும் தேவையான ஆவணங்களைச் சேர்க்கை அறிவிப்பில் பாருங்கள்.", "தகுதி"],
-      ["விண்ணப்பத்தைத் தயாரியுங்கள்", "தொழில் யோசனையை விளக்கி, வரைவைச் சேமித்து, சமர்ப்பிக்கும் முன் விவரங்களைச் சரிபாருங்கள்.", "விண்ணப்ப வழிகாட்டி"],
+      ["விண்ணப்பத்தைத் தயாரியுங்கள்", "22 கேள்விகளையும் பார்த்து முதலீடு, ஆண்டு வருவாய், செலவு விவரங்களைத் தயாரியுங்கள்.", "விண்ணப்ப வழிகாட்டி"],
       ["வழிகாட்டியுடன் கற்றிடுங்கள்", "சேர்க்கைக்குப் பின் பயிற்சி அட்டவணையைப் பின்பற்றி, பயிற்சிப் பணிகளை முடித்து, இலக்குகளை விவாதியுங்கள்.", "பயிற்சி அமைப்பு"],
       ["அடுத்த படியைத் திட்டமிடுங்கள்", "செலவுகள், வாடிக்கையாளர்கள், நிதித் தேவைகளை மதிப்பிட்டு வழிகாட்டியின் கருத்தைக் கேளுங்கள்.", "வழிகாட்டுதல்"],
     ],

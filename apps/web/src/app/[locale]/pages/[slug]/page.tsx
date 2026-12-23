@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { publicPage } from "../../../../lib/public-pages";
 import { isLocale, messages, type Locale } from "../../../../lib/messages";
 import { starterPage, starterPageList } from "../../../../lib/public-site-content";
+import { sjehChoices, sjehQuestions } from "../../../../lib/sjeh-application";
 import { absoluteUrl } from "../../../../lib/site-url";
 import { PublicEnquiryForm } from "../../../../components/public-enquiry-form";
 import { publicEnquiryPolicy } from "../../../../lib/public-enquiries";
@@ -69,6 +70,16 @@ export default async function Page({ params }: Props) {
                 <span className="public-topic-number">{String(index + 1).padStart(2, "0")}</span>
                 <div><h2>{section.heading}</h2><p>{section.body}</p></div>
               </section>)}</div>
+            {slug === "apply" && <details className="sjeh-checklist">
+              <summary>{locale === "en" ? "Preview all 22 application questions" : "விண்ணப்பத்தின் 22 கேள்விகளையும் பார்க்க"}</summary>
+              <ol>{sjehQuestions.map(group => <li key={group[0].key}>
+                {group.map(field => <div key={field.key}>
+                  {locale === "en" ? field.label_en : field.label_ta}
+                  {sjehChoices[field.key] && <small>{sjehChoices[field.key].map(pair => pair[locale === "en" ? 0 : 1]).join(" · ")}</small>}
+                  {field.field_type === "boolean" && <small>{locale === "en" ? "Yes / No" : "ஆம் / இல்லை"}</small>}
+                </div>)}
+              </li>)}</ol>
+            </details>}
             {fallback?.note && !(slug === "contact" && enquiryPolicy) && <div className="public-note"><strong>{labels.note}</strong><p>{fallback.note}</p></div>}
             {slug === "schemes" ? <div className="public-next"><span>{labels.next}</span><a href={`/${locale}/resources#scheme-finder-title`}>{locale === "en" ? "Find schemes" : "திட்டங்களைத் தேடுங்கள்"}<ArrowRight size={19} aria-hidden="true" /></a></div> : fallback?.next && <div className="public-next"><span>{labels.next}</span><Link href={"/" + locale + fallback.next.path}>{fallback.next.label}<ArrowRight size={19} aria-hidden="true" /></Link></div>}
           </>}
