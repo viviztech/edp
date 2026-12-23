@@ -14,6 +14,6 @@ describe("localization foundation", () => {
   });
   it("renders the actual Tamil public shell", async () => {
     render(await Home({ params: Promise.resolve({ locale: "ta" }) }));
-    expect(screen.getByText(messages.ta.availability)).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("தொழில் தொடங்குங்கள்.");
   });
 });

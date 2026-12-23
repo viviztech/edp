@@ -96,3 +96,52 @@
   .site-menu-button:hover { background: #214f77; }
   .site-menu-icon { font-size: 1.2rem; line-height: 1; }
 }
+
+/* Keep the public masthead on one row, with room for longer Tamil labels. */
+header.site-header {
+  display: flex; align-items: center; gap: 1.2rem; justify-content: space-between;
+  padding: .85rem max(5vw, (100% - 85rem)/2); border-bottom: 1px solid #e1e8e9;
+}
+.site-header .site-header-inner, .site-header .site-navigation-inner { width: auto; margin: 0; padding: 0; }
+.site-header .site-navigation-bar { border: 0; background: transparent; flex: none; }
+.site-header .identity { display: flex; align-items: center; gap: .72rem; }
+.site-header .identity-logo { width: 3.8rem; height: 3.8rem; }
+.site-header .identity-copy strong { color: #102f50; font-size: 1.04rem; letter-spacing: -.025em; }
+.site-header .identity-copy span { color: #485e72; font-size: .78rem; }
+.site-header .site-nav { flex-wrap: nowrap; gap: .12rem; }
+.site-header .site-nav a,.site-header .site-nav .site-nav-trigger {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.7rem; padding: .6rem .78rem;
+  font: 600 .91rem/1.45 Arial,sans-serif; color: #18334c; border: 0; border-radius: .45rem; text-decoration: none;
+}
+.site-header .site-nav a:hover,.site-header .site-nav .site-nav-trigger:hover,
+.site-header .site-nav .site-nav-trigger[aria-expanded="true"] { background: #edf6f3; color: #08695e; }
+.site-header .site-nav a[aria-current="page"] { color: #08695e; text-decoration: underline; text-underline-offset: .55rem; text-decoration-thickness: 2px; }
+.site-header .site-nav .site-account { order: 1; background: #103454; color: white; padding-inline: 1.2rem; margin-left: .6rem; }
+.site-header .site-nav .site-account:hover,.site-header .site-menu-button:hover { color: white; background: #08695e; }
+.site-header .site-nav .site-language { margin-left: .45rem; font-size: .86rem; }
+.site-header .site-nav-panel { border-radius: .65rem; }
+.site-header .site-menu-button { color: #103454; border: 1px solid #cad6d7; border-radius: .45rem; }
+.site-header .site-nav :is(a,button):focus-visible { outline: 3px solid #c67700; outline-offset: 1px; }
+@media (max-width: 1240px) {
+  .site-header .site-nav a,.site-header .site-nav .site-nav-trigger { padding-inline: .52rem; font-size: .85rem; }
+}
+@media (max-width: 1110px) {
+  .site-header .site-desktop-nav { display: none; }
+  .site-header .site-mobile-navigation { display: flex; }
+  .site-header .site-menu-button { display: inline-flex; gap: .5rem; align-items: center; padding: .5rem .7rem; min-height: 2.75rem; cursor: pointer; }
+}
+@media (max-width: 640px) {
+  header.site-header { padding: .7rem 4%; gap: .55rem; }
+  .site-header .identity { gap: .45rem; }
+  .site-header .identity-logo { width: 3rem; height: 3rem; }
+  .site-header .identity-copy strong { font-size: .87rem; }
+  .site-header .identity-copy span { display: none; }
+  .site-header .site-menu-button { font-size: .85rem; padding-inline: .55rem; }
+}
+html[lang="ta"] .site-header .identity-copy { max-width: 19rem; }
+html[lang="ta"] .site-header .site-nav :is(a,.site-nav-trigger) { font-size: .82rem; padding-inline: .62rem; }
+@media (max-width: 1320px) {
+  html[lang="ta"] .site-header .site-desktop-nav { display: none; }
+  html[lang="ta"] .site-header .site-mobile-navigation { display: flex; }
+  html[lang="ta"] .site-header .site-menu-button { display: inline-flex; gap: .5rem; align-items: center; padding: .5rem .7rem; min-height: 2.75rem; cursor: pointer; }
+}

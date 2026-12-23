@@ -27,12 +27,12 @@ export const starterPages: readonly PageEntry[] = [
   },
   {
     slug: "eligibility", group: "program",
-    en: { title: "Eligibility", eyebrow: "Before you apply", intro: "Eligibility depends on the specific program and application cycle. This page is the place to review the official criteria once they are published.", sections: [
+    en: { title: "Eligibility", eyebrow: "Before you apply", intro: "Check the intake notice for the program you want to join. Requirements can change from one application cycle to the next.", sections: [
       { heading: "Review the current criteria", body: "Check the published program notice for who can apply, any required documents, and the application window." },
       { heading: "Prepare your information", body: "An application may ask about your background, interests, business idea, and supporting documents." },
       { heading: "Follow your application", body: "After submitting, use your account to see the status and any next steps that apply to you." },
     ], note: "Specific age, location, education, income, and other eligibility rules have not been published here yet.", next: { label: "How to apply", path: "/pages/apply" } },
-    ta: { title: "தகுதி", eyebrow: "விண்ணப்பிக்கும் முன்", intro: "தகுதி என்பது குறிப்பிட்ட திட்டத்தையும் விண்ணப்பச் சுற்றையும் பொறுத்தது. அதிகாரப்பூர்வ நிபந்தனைகள் வெளியானதும் அவற்றை இங்கே பார்க்கலாம்.", sections: [
+    ta: { title: "தகுதி", eyebrow: "விண்ணப்பிக்கும் முன்", intro: "நீங்கள் சேர விரும்பும் திட்டத்தின் சேர்க்கை அறிவிப்பைப் பார்க்கவும். ஒவ்வொரு விண்ணப்பச் சுற்றிலும் தகுதி நிபந்தனைகள் மாறலாம்.", sections: [
       { heading: "தற்போதைய நிபந்தனைகள்", body: "யார் விண்ணப்பிக்கலாம், தேவையான ஆவணங்கள், விண்ணப்பக் காலம் ஆகியவற்றை வெளியிடப்பட்ட அறிவிப்பில் சரிபாருங்கள்." },
       { heading: "தகவல்களைத் தயாரியுங்கள்", body: "உங்கள் பின்னணி, ஆர்வம், தொழில் யோசனை, ஆதார ஆவணங்கள் போன்றவை விண்ணப்பத்தில் கேட்கப்படலாம்." },
       { heading: "விண்ணப்ப நிலையைப் பாருங்கள்", body: "சமர்ப்பித்த பிறகு உங்கள் கணக்கில் நிலை மற்றும் அடுத்த படிகளைப் பார்க்கலாம்." },
@@ -103,12 +103,12 @@ export const starterPages: readonly PageEntry[] = [
   },
   {
     slug: "schemes", group: "support",
-    en: { title: "Schemes", eyebrow: "Public opportunities", intro: "Explore schemes that may be relevant to entrepreneurship once verified information is published here.", sections: [
+    en: { title: "Schemes", eyebrow: "Public opportunities", intro: "Use the Scheme Finder to explore business support. Confirm eligibility, deadlines and application steps with the department that runs each scheme.", sections: [
       { heading: "Understand the fit", body: "Each published scheme should explain its purpose, who it is for, and where to confirm current conditions." },
       { heading: "Check official sources", body: "Rules, deadlines, and availability can change. Always confirm details with the responsible scheme provider." },
       { heading: "Prepare your next step", body: "Use the information to decide what to investigate, what documents to gather, and whom to contact." },
     ], note: "Listing a scheme does not mean you are eligible or that support is guaranteed.", next: { label: "Explore funding opportunities", path: "/pages/funding-opportunities" } },
-    ta: { title: "திட்டங்கள்", eyebrow: "பொது வாய்ப்புகள்", intro: "சரிபார்க்கப்பட்ட தகவல்கள் வெளியிடப்படும் போது தொழில்முனைவுக்கு தொடர்புடைய திட்டங்களை இங்கே ஆராயலாம்.", sections: [
+    ta: { title: "திட்டங்கள்", eyebrow: "பொது வாய்ப்புகள்", intro: "உங்கள் தொழிலுக்கு உதவும் திட்டங்களைத் தேடுங்கள். தகுதி, கடைசி நாள் மற்றும் விண்ணப்பிக்கும் முறையைச் சம்பந்தப்பட்ட துறையிடம் உறுதிப்படுத்துங்கள்.", sections: [
       { heading: "பொருத்தத்தைப் புரிந்துகொள்ளுங்கள்", body: "வெளியிடப்படும் ஒவ்வொரு திட்டமும் அதன் நோக்கம், யாருக்கானது, தற்போதைய விதிகளை எங்கே உறுதிப்படுத்துவது என்பதைக் கூற வேண்டும்." },
       { heading: "அதிகாரப்பூர்வ ஆதாரங்களைப் பாருங்கள்", body: "விதிகள், கடைசி தேதிகள், கிடைக்கும் நிலை மாறலாம். பொறுப்பான திட்ட வழங்குநரிடம் விவரங்களை உறுதிப்படுத்துங்கள்." },
       { heading: "அடுத்த படிக்குத் தயாராகுங்கள்", body: "எதை ஆராய வேண்டும், எந்த ஆவணங்களைச் சேகரிக்க வேண்டும், யாரைத் தொடர்புகொள்ள வேண்டும் என்பதைக் தீர்மானிக்க தகவலைப் பயன்படுத்துங்கள்." },
@@ -129,12 +129,12 @@ export const starterPages: readonly PageEntry[] = [
   },
   {
     slug: "contact", group: "connect",
-    en: { title: "Contact and support", eyebrow: "Get in touch", intro: "Questions about the program belong here. Published contact channels and enquiry instructions will be shown when the program opens them.", sections: [
+    en: { title: "Contact and support", eyebrow: "Get in touch", intro: "For help with training or an application, include the program name and explain which step you need help with. Never share a password or one-time code.", sections: [
       { heading: "Program information", body: "For eligibility, training, and application questions, first check the latest published pages and frequently asked questions." },
       { heading: "Your application", body: "If you already have an account, sign in to view your application and any messages about your next step." },
       { heading: "Contact details", body: "The program team will publish verified phone, email, or enquiry channels here. No unverified contact details are listed." },
     ], note: "A public enquiry channel is not open on this page yet.", next: { label: "Read the FAQs", path: "/content/faq" } },
-    ta: { title: "தொடர்பும் ஆதரவும்", eyebrow: "தொடர்பு கொள்ளுங்கள்", intro: "திட்டம் குறித்த கேள்விகளுக்கான இடம் இது. திட்டம் திறக்கும் போது வெளியிடப்பட்ட தொடர்பு வழிகளும் விசாரணை வழிமுறைகளும் இங்கே காட்டப்படும்.", sections: [
+    ta: { title: "தொடர்பும் ஆதரவும்", eyebrow: "தொடர்பு கொள்ளுங்கள்", intro: "பயிற்சி அல்லது விண்ணப்பம் குறித்த உதவிக்கு, திட்டத்தின் பெயரையும் எந்தப் படியில் உதவி தேவை என்பதையும் குறிப்பிடுங்கள். கடவுச்சொல் அல்லது ஒருமுறை பயன்படுத்தும் குறியீட்டைப் பகிர வேண்டாம்.", sections: [
       { heading: "திட்டத் தகவல்கள்", body: "தகுதி, பயிற்சி, விண்ணப்பம் குறித்த கேள்விகளுக்கு முதலில் சமீபத்திய வெளியிடப்பட்ட பக்கங்களையும் அடிக்கடி கேட்கப்படும் கேள்விகளையும் பாருங்கள்." },
       { heading: "உங்கள் விண்ணப்பம்", body: "ஏற்கனவே கணக்கு இருந்தால் உள்நுழைந்து விண்ணப்பத்தையும் அடுத்த படி குறித்த செய்திகளையும் பாருங்கள்." },
       { heading: "தொடர்பு விவரங்கள்", body: "சரிபார்க்கப்பட்ட தொலைபேசி, மின்னஞ்சல் அல்லது விசாரணை வழிகளைத் திட்டக் குழு இங்கே வெளியிடும். உறுதிப்படுத்தப்படாத விவரங்கள் பட்டியலிடப்படவில்லை." },

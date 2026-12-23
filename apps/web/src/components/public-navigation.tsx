@@ -1,6 +1,7 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
+import { Globe2, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -36,8 +37,8 @@ function LanguageLink({ locale, label, onNavigate }: { locale: Props["locale"]; 
   // Keep a regular link so the existing unsaved-edit navigation guards can cancel it.
   const href = path + (query.size ? `?${query}` : "");
   // Permissions Policy is attached to the document, so the finder needs a document navigation.
-  if (/^\/(?:en|ta)\/resources\/?$/.test(path)) return <a className="site-language" href={href} lang={target} onClick={onNavigate}>{label}</a>;
-  return <Link className="site-language" href={href} lang={target} onClick={onNavigate}>{label}</Link>;
+  if (/^\/(?:en|ta)\/resources\/?$/.test(path)) return <a className="site-language" href={href} lang={target} onClick={onNavigate}><Globe2 aria-hidden size={16}/>{label}</a>;
+  return <Link className="site-language" href={href} lang={target} onClick={onNavigate}><Globe2 aria-hidden size={16}/>{label}</Link>;
 }
 
 export function PublicNavigation({ locale, navigationLabel, labels, program, support }: Props) {
@@ -101,13 +102,13 @@ export function PublicNavigation({ locale, navigationLabel, labels, program, sup
 
   return <>
   <nav className="site-nav site-desktop-nav" aria-label={navigationLabel}>
-    <Link href={"/" + locale}>{labels.home}</Link>
+    <Link href={"/" + locale} aria-current={pathname === "/" + locale ? "page" : undefined}>{labels.home}</Link>
     {menu("program", labels.program, program)}
     {menu("support", labels.support, support)}
     {menu("updates", labels.updates, updates)}
     <Link href={"/" + locale + "/pages/contact"}>{labels.contact}</Link>
     <Link href={"/" + locale + "/pages/apply"}>{labels.apply}</Link>
-    <Link className="site-account" href={"/" + locale + "/account"}>{labels.account}</Link>
+    <Link className="site-account" href={"/" + locale + "/account"}><UserRound size={17} aria-hidden/>{labels.account}</Link>
     <Suspense fallback={<span className="site-language">{labels.language}</span>}>
       <LanguageLink locale={locale} label={labels.language} />
     </Suspense>

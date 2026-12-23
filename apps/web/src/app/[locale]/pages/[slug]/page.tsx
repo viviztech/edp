@@ -70,7 +70,7 @@ export default async function Page({ params }: Props) {
                 <div><h2>{section.heading}</h2><p>{section.body}</p></div>
               </section>)}</div>
             {fallback?.note && !(slug === "contact" && enquiryPolicy) && <div className="public-note"><strong>{labels.note}</strong><p>{fallback.note}</p></div>}
-            {fallback?.next && <div className="public-next"><span>{labels.next}</span><Link href={"/" + locale + fallback.next.path}>{fallback.next.label}<ArrowRight size={19} aria-hidden="true" /></Link></div>}
+            {slug === "schemes" ? <div className="public-next"><span>{labels.next}</span><a href={`/${locale}/resources#scheme-finder-title`}>{locale === "en" ? "Find schemes" : "திட்டங்களைத் தேடுங்கள்"}<ArrowRight size={19} aria-hidden="true" /></a></div> : fallback?.next && <div className="public-next"><span>{labels.next}</span><Link href={"/" + locale + fallback.next.path}>{fallback.next.label}<ArrowRight size={19} aria-hidden="true" /></Link></div>}
           </>}
           {slug === "contact" && <PublicEnquiryForm locale={locale} policy={enquiryPolicy} />}
         </article>

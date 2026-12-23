@@ -31,12 +31,12 @@ export default async function LocaleLayout({ children, params }: {
   const support = pages.filter((page) => page.group === "support");
   return <html lang={locale}><body>
     <a className="skip" href="#main">{text.skip}</a>
-    <header className="site-header"><div className="site-header-inner"><Link className="identity" href={`/${locale}`} aria-label={text.organization}><Image className="identity-logo" src="/cse-logo.png" width={88} height={88} alt="" priority /><span className="identity-copy"><strong>{text.organization}</strong><span>{text.title}</span></span></Link></div>
+    <header className="site-header"><div className="site-header-inner"><Link className="identity" href={`/${locale}`} aria-label={text.organization}><Image className="identity-logo" src="/cse-logo.png" width={88} height={88} alt="" preload /><span className="identity-copy"><strong>{text.organization}</strong><span>{text.title}</span></span></Link></div>
       <div className="site-navigation-bar"><div className="site-navigation-inner">
       <PublicNavigation
         locale={locale}
         navigationLabel={text.navigation}
-        labels={{ ...labels, account: authMessages[locale].title, language: text.language }}
+        labels={{ ...labels, account: authMessages[locale].login, language: locale === "en" ? "தமிழ்" : "English" }}
         program={program.map((page) => ({ title: page.title, href: `/${locale}/pages/${page.slug}` }))}
         support={support.map((page) => ({ title: page.title, href: page.slug === "resources" ? `/${locale}/resources` : `/${locale}/pages/${page.slug}` }))}
       />
